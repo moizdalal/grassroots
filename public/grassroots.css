@@ -4409,47 +4409,53 @@ button.gr-bid-link {
 .gr-pill--no-dot::before { display: none; }
 
 /* ── Business trust badges ───────────────────────────────────── */
-/* Rendered by business-badges.js. Each badge has its own color
-   (--fo-badge-* in field-office.css): the modifier sets --bb (disc) and
-   --bb-on (glyph), and both the icon disc and the detail pill read them.
-   The disc gets a faint top-left sheen and inner highlight so it reads
-   as a little medal, not a flat dot. No colored glow. */
-.gr-biz-badge--active { --bb: var(--fo-badge-active); --bb-on: var(--fo-badge-active-on); }
-.gr-biz-badge--repeat { --bb: var(--fo-badge-repeat); --bb-on: var(--fo-badge-repeat-on); }
-.gr-biz-badge--quick  { --bb: var(--fo-badge-quick);  --bb-on: var(--fo-badge-quick-on); }
-.gr-biz-badge--shield { --bb: var(--fo-badge-shield); --bb-on: var(--fo-badge-shield-on); }
+/* Rendered by business-badges.js. Each badge is a flower drawn on a
+   softly tinted disc of its own petal color (--fo-badge-* tokens in
+   field-office.css). The modifier sets --bb, and the SVG parts are
+   painted by class: .p petals, .d petal lines, .c center, .s leaves. */
+.gr-biz-badge--sunflower { --bb: var(--fo-badge-sunflower); }
+.gr-biz-badge--rose      { --bb: var(--fo-badge-rose); }
+.gr-biz-badge--tulip     { --bb: var(--fo-badge-tulip); }
+.gr-biz-badge--lavender  { --bb: var(--fo-badge-lavender); }
 
 .gr-biz-badge {
+  --bb-size: 1.55rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
+  width: var(--bb-size);
+  height: var(--bb-size);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22), transparent 60%),
-    var(--bb, var(--fo-accent));
-  color: var(--bb-on, var(--fo-accent-on));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
-    0 1px 2px rgba(0, 0, 0, 0.2);
+  background: color-mix(in srgb, var(--bb, var(--fo-accent)) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bb, var(--fo-accent)) 38%, transparent);
   flex-shrink: 0;
 }
 
-/* The white shield disc needs an edge on white light-theme cards. */
-[data-theme="light"] .gr-biz-badge.gr-biz-badge--shield {
-  box-shadow:
-    inset 0 0 0 1px rgba(20, 32, 26, 0.18),
-    0 1px 2px rgba(20, 32, 26, 0.12);
-}
-
 .gr-biz-badge svg {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 78%;
+  height: 78%;
+  overflow: visible;
 }
 
-/* Card slot: every earned icon, after the business name. */
+.gr-biz-badge .p { fill: var(--bb); }
+.gr-biz-badge .c { fill: var(--fo-badge-seed); }
+.gr-biz-badge .d-dot { fill: color-mix(in srgb, var(--fo-badge-sunflower) 70%, var(--fo-badge-seed)); }
+.gr-biz-badge .s { fill: var(--fo-badge-leaf); }
+.gr-biz-badge .s-line {
+  fill: none;
+  stroke: var(--fo-badge-leaf);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.gr-biz-badge .d {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bb) 55%, #000);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* Card slot: every earned flower, after the business name. */
 .gr-biz-badges {
   display: inline-flex;
   align-items: center;
@@ -4457,24 +4463,25 @@ button.gr-bid-link {
   flex-shrink: 0;
 }
 
-/* Tappable (wireBadgeTips). Padding + negative margin grow the hit area
-   toward 32px without moving the 22px icon. */
+/* Hover and tap target (wireBadgeTips). Padding + negative margin grow
+   the hit area toward 32px without moving the 25px icon. */
 .gr-biz-badges__item {
   display: inline-flex;
-  padding: 0.3rem 0.1rem;
-  margin: -0.3rem -0.1rem;
-  transition: transform 0.15s ease;
+  padding: 0.25rem 0.1rem;
+  margin: -0.25rem -0.1rem;
 }
 
+/* A small lift on hover, so the flower reads as something to point at. */
+.gr-biz-badges__item .gr-biz-badge,
+.gr-biz-badge-btn .gr-biz-badge {
+  transition: transform 0.15s ease, background 0.15s ease;
+}
 @media (hover: hover) {
-  .gr-biz-badges__item:hover {
-    transform: translateY(-1px) scale(1.08);
+  .gr-biz-badges__item:hover .gr-biz-badge,
+  .gr-biz-badge-btn:hover .gr-biz-badge {
+    transform: translateY(-1px) scale(1.1);
+    background: color-mix(in srgb, var(--bb) 26%, transparent);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gr-biz-badges__item { transition: none; }
-  .gr-biz-badges__item:hover { transform: none; }
 }
 
 [data-badge-tip] {
@@ -4483,6 +4490,15 @@ button.gr-bid-link {
 
 .gr-biz-badges__new {
   position: relative;
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  font-weight: 700;
+  color: var(--fo-text-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
 }
 
 .gr-biz-badges__new::after {
@@ -4491,8 +4507,9 @@ button.gr-bid-link {
   inset: -0.45rem -0.3rem;
 }
 
-/* Popover opened by tapping a badge. Fixed to the viewport, placed by
-   business-badges.js. Above the marketplace hover summary (.gr-listing-pop). */
+/* Popover: badge name and meaning, opened by hover, tap or focus.
+   Fixed to the viewport, placed by business-badges.js. Above the
+   marketplace hover summary (.gr-listing-pop). */
 .gr-biz-tip {
   position: fixed;
   z-index: 9300;
@@ -4508,16 +4525,22 @@ button.gr-bid-link {
   border-radius: 12px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   font-family: var(--font-body);
+  pointer-events: none;
+  animation: gr-biz-tip-in 0.14s ease-out;
+}
+
+@keyframes gr-biz-tip-in {
+  from { opacity: 0; transform: translateY(-3px); }
 }
 
 .gr-biz-tip__row {
   display: flex;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .gr-biz-tip__row .gr-biz-badge {
-  margin-top: 0.05rem;
+  --bb-size: 1.9rem;
 }
 
 .gr-biz-tip__label {
@@ -4534,19 +4557,7 @@ button.gr-bid-link {
   color: var(--fo-text-2);
 }
 
-.gr-biz-badges__new {
-  font-family: var(--font-body);
-  font-size: var(--type-eyebrow);
-  font-weight: 700;
-  color: var(--fo-text-3);
-  white-space: nowrap;
-  flex-shrink: 0;
-  padding: 0.05rem 0.45rem;
-  border: 1px solid var(--fo-line-strong);
-  border-radius: 999px;
-}
-
-/* Detail block: facts line + icon-and-label pills. */
+/* Listing page: facts line, then a row of flower buttons. */
 .gr-biz-badge-block {
   display: flex;
   flex-direction: column;
@@ -4559,51 +4570,43 @@ button.gr-bid-link {
   color: var(--fo-text-2);
 }
 
-.gr-biz-badge-block__pills {
+.gr-biz-badge-block__icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Pill carries its badge's color: tinted fill and edge around the disc.
-   Label text stays --fo-text so it reads in every theme. */
-.gr-biz-badge-pill {
+.gr-biz-badge-btn {
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.22rem 0.7rem 0.22rem 0.25rem;
-  background: color-mix(in srgb, var(--bb, var(--fo-accent)) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--bb, var(--fo-accent)) 50%, transparent);
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: var(--type-eyebrow);
-  font-weight: 700;
-  color: var(--fo-text);
-  white-space: nowrap;
+  padding: 0.2rem;
+  margin: -0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.gr-biz-badge-btn:focus-visible {
+  outline: 2px solid var(--fo-accent);
+  outline-offset: 1px;
+}
+.gr-biz-badge-btn .gr-biz-badge {
+  --bb-size: 2.1rem;
 }
 
-/* The pill's disc already carries the color, so drop its outer ring. */
-.gr-biz-badge-pill .gr-biz-badge {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-}
-
-/* Deep green pill on the dark themes: its own 50% edge sinks into the
-   forest surface, so borrow the sage for the outline. */
-:root:not([data-theme="light"]) .gr-biz-badge-pill.gr-biz-badge--quick {
-  border-color: color-mix(in srgb, var(--fo-badge-active) 40%, transparent);
-}
-
-/* White shield pill on light: the 16% white tint vanishes, use a line. */
-[data-theme="light"] .gr-biz-badge-pill.gr-biz-badge--shield {
-  background: var(--fo-surface);
-  border-color: color-mix(in srgb, var(--fo-badge-shield-on) 45%, transparent);
-}
-
-[data-theme="light"] .gr-biz-badge-pill .gr-biz-badge--shield {
-  box-shadow: inset 0 0 0 1px rgba(20, 32, 26, 0.18);
+@media (prefers-reduced-motion: reduce) {
+  .gr-biz-badges__item .gr-biz-badge,
+  .gr-biz-badge-btn .gr-biz-badge {
+    transition: none;
+  }
+  .gr-biz-badges__item:hover .gr-biz-badge,
+  .gr-biz-badge-btn:hover .gr-biz-badge {
+    transform: none;
+  }
+  .gr-biz-tip {
+    animation: none;
+  }
 }
 
 /* ── Report link + dialog ────────────────────────────────────── */

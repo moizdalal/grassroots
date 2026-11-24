@@ -111,28 +111,28 @@
   --fo-nav-shadow: 0 12px 32px rgba(20, 32, 26, 0.10);
 }
 
-/* Business badge colors (.gr-biz-badge--*). One per badge, all from the
-   forest-and-earth palette: light sage green, deep forest green, saddle
-   brown, and a cream-white shield. The three dark themes share these;
-   light deepens the brown and sage so the discs hold up on white cards.
-   Glyph colors (-on) keep 3:1+ against their disc. */
+/* Business badge flowers (.gr-biz-badge--*, business-badges.js). Each
+   badge is a flower with its own petal color: sunflower gold, rose red,
+   tulip pink and lavender purple. They share a leaf green and a seed
+   brown. The three dark themes share these; light deepens them so the
+   petals hold up on white cards. Rose red is the one sanctioned red
+   outside --fo-accent-warm / --fo-plan (brandkit.md). */
 :root {
-  --fo-badge-active: #7cc196;
-  --fo-badge-active-on: #10301e;
-  --fo-badge-repeat: #9a6440;
-  --fo-badge-repeat-on: #fbefe0;
-  --fo-badge-quick: #1f5c41;
-  --fo-badge-quick-on: #dff2e6;
-  --fo-badge-shield: #f6f1e4;
-  --fo-badge-shield-on: #2f7a5a;
+  --fo-badge-sunflower: #f2c14e;
+  --fo-badge-rose: #e5576a;
+  --fo-badge-tulip: #f08bb4;
+  --fo-badge-lavender: #ab8fe6;
+  --fo-badge-leaf: #6fb07f;
+  --fo-badge-seed: #6b4226;
 }
 
 [data-theme="light"] {
-  --fo-badge-active: #6cb487;
-  --fo-badge-repeat: #7a4a2b;
-  --fo-badge-quick: #1d4d36;
-  --fo-badge-quick-on: #ffffff;
-  --fo-badge-shield: #ffffff;
+  --fo-badge-sunflower: #e0a91c;
+  --fo-badge-rose: #c9364b;
+  --fo-badge-tulip: #d9588e;
+  --fo-badge-lavender: #8164cc;
+  --fo-badge-leaf: #3f8a55;
+  --fo-badge-seed: #5a3620;
 }
 
 /* All themes share the same routing into the legacy grassroots.css

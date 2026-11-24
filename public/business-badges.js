@@ -2,33 +2,54 @@
    detail. Data comes from the get_business_badges RPC
    (supabase/migrations/add_business_badges.sql); the rules live there.
 
-   Card: every earned icon after the business name, each in its own color.
-   Detail: icon + two-word label, plus a short facts line.
-
-   Tapping an icon, pill or "New" opens a small popover that says what
-   it means (wireBadgeTips). Phones have no hover, so title alone hid
-   the meaning there.
+   Every badge is a flower: an icon only, after the business name on a
+   card and in a row under the name on the listing page. Hovering (mouse)
+   or tapping an icon or "New" opens a small popover with the badge name
+   and what it means (wireBadgeTips). The listing page adds a short
+   facts line above the icons.
 
    Preview helper: ?fakebadges=1 swaps in fixture summaries so the UI
    can be checked before any business has released a payment. */
 
+/* Flower glyphs on a 24px grid. Parts are classed, not colored, so the
+   theme tokens in field-office.css paint them:
+     .p  petals (the badge's own color)    .d  petal detail lines
+     .c  flower center                     .s  stem and leaves */
+const PETALS_10 = Array.from({ length: 10 }, (_, i) =>
+  `<ellipse class="p" cx="12" cy="5.6" rx="2" ry="3.3" transform="rotate(${i * 36} 12 12)"/>`
+).join("");
+
 const ICONS = {
-  active:
-    '<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  quick: '<path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="currentColor"/>',
-  shield:
-    '<path d="M8 1.6l5 1.9v4c0 3.1-2.1 5.4-5 6.9-2.9-1.5-5-3.8-5-6.9v-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 8l1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-  repeat:
-    '<path d="M3 6.5a5 5 0 0 1 8.6-2.3M13 9.5a5 5 0 0 1-8.6 2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.2 1.8v2.8H9.4M3.8 14.2v-2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  sunflower: `${PETALS_10}<circle class="c" cx="12" cy="12" r="3.6"/><circle class="d-dot" cx="11" cy="11.2" r=".55"/><circle class="d-dot" cx="13.1" cy="11.6" r=".55"/><circle class="d-dot" cx="11.9" cy="13.1" r=".55"/>`,
+  rose:
+    '<path class="s-line" d="M12 13.5V21.5"/>' +
+    '<path class="s" d="M12 18.2c-1.5-2-3.7-2.5-5.4-2 .5 1.9 2.8 3 5.4 2z"/>' +
+    '<path class="s" d="M12 16.4c1.3-1.7 3.3-2.1 4.8-1.7-.5 1.6-2.5 2.5-4.8 1.7z"/>' +
+    '<path class="p" d="M12 2.6c-3.4 0-6.1 2.5-6.1 5.7 0 3.1 2.7 5.5 6.1 5.5s6.1-2.4 6.1-5.5c0-3.2-2.7-5.7-6.1-5.7z"/>' +
+    '<path class="d" d="M12 5.4c-1.9 0-3.1 1.2-3.1 2.7 0 1.4 1.1 2.3 2.6 2.3 1.3 0 2.2-.8 2.2-1.9 0-.9-.7-1.6-1.7-1.6M6.3 9.6c1.4 1 2.7 1.3 3.9 1.1M17.7 9.6c-1.4 1-2.7 1.3-3.9 1.1"/>',
+  tulip:
+    '<path class="s-line" d="M12 14v7.5"/>' +
+    '<path class="s" d="M12 20.4c-.3-2.7-2.1-4.5-4.8-5 .2 2.7 2.1 4.6 4.8 5z"/>' +
+    '<path class="s" d="M12 19.4c.3-2.4 1.9-4 4.3-4.4-.2 2.4-1.9 4.1-4.3 4.4z"/>' +
+    '<path class="p" d="M6.3 4.6l3 2.6L12 3l2.7 4.2 3-2.6v5.2c0 3.3-2.5 5.6-5.7 5.6s-5.7-2.3-5.7-5.6z"/>' +
+    '<path class="d" d="M9.3 7.4c.3 3 1.2 5.2 2.7 7M14.7 7.4c-.3 3-1.2 5.2-2.7 7"/>',
+  lavender:
+    '<path class="s-line" d="M12 6v15.5"/>' +
+    '<path class="s" d="M12 19c-1.3-1.8-3.2-2.3-4.7-1.8.4 1.7 2.4 2.6 4.7 1.8z"/>' +
+    '<path class="s" d="M12 17.6c1.2-1.6 3-2 4.3-1.6-.4 1.5-2.2 2.3-4.3 1.6z"/>' +
+    '<ellipse class="p" cx="12" cy="2.9" rx="1.3" ry="1.7"/>' +
+    [[10.3, 5.4, -25], [13.7, 5.4, 25], [10.1, 8.4, -25], [13.9, 8.4, 25], [10.3, 11.4, -25], [13.7, 11.4, 25]]
+      .map(([x, y, r]) => `<ellipse class="p" cx="${x}" cy="${y}" rx="1.55" ry="2" transform="rotate(${r} ${x} ${y})"/>`)
+      .join(""),
 };
 
 // Display order: active client first (the recency signal), then the
-// rarer badges.
+// rarer badges. Each badge has one flower and one color.
 export const BADGES = [
-  { key: "active_client", icon: "active", label: "Active client", meaning: "Paid a student in the last 90 days." },
-  { key: "repeat_client", icon: "repeat", label: "Repeat client", meaning: "Has hired more than one student." },
-  { key: "quick_approver", icon: "quick", label: "Quick approver", meaning: "Usually approves delivered work in under 3 days." },
-  { key: "no_disputes", icon: "shield", label: "No disputes", meaning: "3+ paid projects, none reported or refunded." },
+  { key: "active_client", icon: "sunflower", flower: "Sunflower", label: "Active client", meaning: "Paid a student in the last 90 days." },
+  { key: "repeat_client", icon: "rose", flower: "Rose", label: "Repeat client", meaning: "Has hired more than one student." },
+  { key: "quick_approver", icon: "tulip", flower: "Tulip", label: "Quick approver", meaning: "Usually approves delivered work in under 3 days." },
+  { key: "no_disputes", icon: "lavender", flower: "Lavender", label: "No disputes", meaning: "3+ paid projects, none reported or refunded." },
 ];
 
 const FAKE_SUMMARIES = [
@@ -72,14 +93,13 @@ export function earnedBadges(summary) {
   return BADGES.filter((b) => summary[b.key]);
 }
 
-// Each badge has its own color (--fo-badge-<icon> tokens), set by the
-// gr-biz-badge--<icon> modifier.
+// Each flower takes its colors from the gr-biz-badge--<icon> modifier
+// (--fo-badge-* tokens in field-office.css).
 function iconHtml(badge) {
-  return `<span class="gr-biz-badge gr-biz-badge--${badge.icon}" aria-hidden="true"><svg viewBox="0 0 16 16">${ICONS[badge.icon]}</svg></span>`;
+  return `<span class="gr-biz-badge gr-biz-badge--${badge.icon}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[badge.icon]}</svg></span>`;
 }
 
-/* Card slot: every earned icon (four at most), so nothing hides behind
-   a "+N". "New" for no history. */
+/* Card slot: every earned flower (four at most). "New" for no history. */
 export function renderBadgeIcons(summary) {
   if (summary === undefined) return "";
   if (summary === null) return '<span class="gr-biz-badges__new" data-badge-tip="new">New</span>';
@@ -87,7 +107,7 @@ export function renderBadgeIcons(summary) {
   if (!earned.length) return "";
   const label = earned.map((b) => b.label).join(", ");
   return `<span class="gr-biz-badges" role="img" aria-label="${label}">${earned
-    .map((b) => `<span class="gr-biz-badges__item" title="${b.label}" data-badge-tip="${b.key}">${iconHtml(b)}</span>`)
+    .map((b) => `<span class="gr-biz-badges__item" data-badge-tip="${b.key}">${iconHtml(b)}</span>`)
     .join("")}</span>`;
 }
 
@@ -95,9 +115,10 @@ function plural(n, one, many) {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-/* Detail block: facts line + labeled pills. Empty string when there is
-   nothing to say (RPC missing, or history with no current badges and
-   no facts worth showing). */
+/* Listing page: a facts line, then one flower button per badge. The
+   name and meaning live in the popover, so the row stays compact.
+   Empty string when there is nothing to say (RPC missing, or history
+   with no current badges and no facts worth showing). */
 export function renderBadgeBlock(summary) {
   if (summary === undefined) return "";
   if (summary === null) {
@@ -114,33 +135,39 @@ export function renderBadgeBlock(summary) {
   }
 
   const earned = earnedBadges(summary);
-  const pills = earned
+  const icons = earned
     .map(
       (b) =>
-        `<li class="gr-biz-badge-pill gr-biz-badge--${b.icon}" title="${b.meaning}" data-badge-tip="${b.key}">${iconHtml(b)}<span>${b.label}</span></li>`
+        `<li><button type="button" class="gr-biz-badge-btn" data-badge-tip="${b.key}" aria-label="${b.label}: ${b.meaning}">${iconHtml(b)}</button></li>`
     )
     .join("");
 
-  if (!facts.length && !pills) return "";
+  if (!facts.length && !icons) return "";
   const factsText = facts.join(" · ");
   return `<div class="gr-biz-badge-block">
     ${factsText ? `<p class="gr-biz-badge-block__facts">${factsText.charAt(0).toUpperCase()}${factsText.slice(1)}</p>` : ""}
-    ${pills ? `<ul class="gr-biz-badge-block__pills" aria-label="Badges">${pills}</ul>` : ""}
+    ${icons ? `<ul class="gr-biz-badge-block__icons" aria-label="Badges">${icons}</ul>` : ""}
   </div>`;
 }
 
-/* ── Tap-to-explain popover ───────────────────────────────────────
-   One delegated listener for the page. Badges sit inside card links,
-   so the tap is stopped before the link navigates. A second tap on the
-   same badge, a tap anywhere else, scrolling or Escape closes it. */
+/* ── Badge popover ────────────────────────────────────────────────
+   One set of delegated listeners for the page.
+   - Mouse: hovering a badge shows its popover, and moving away hides it.
+   - Tap or click: pins it open. Another tap on the same badge, a tap
+     anywhere else, scrolling or Escape closes it.
+   - Keyboard: focusing a listing-page badge shows it.
+   Badges sit inside card links, so a tap is stopped before the link
+   navigates. */
 const NEW_TIP = { label: "New", meaning: "New to Grassroots. No completed projects yet." };
 let tipEl = null;
 let tipFor = null;
+let tipPinned = false;
 
 function closeBadgeTip() {
   tipEl?.remove();
   tipEl = null;
   tipFor = null;
+  tipPinned = false;
 }
 
 function openBadgeTip(trigger) {
@@ -154,7 +181,11 @@ function openBadgeTip(trigger) {
   tipEl.className = "gr-biz-tip";
   tipEl.setAttribute("role", "tooltip");
   tipEl.innerHTML = rows
-    .map((b) => `<div class="gr-biz-tip__row">${b.icon ? iconHtml(b) : ""}<div><p class="gr-biz-tip__label">${b.label}</p><p class="gr-biz-tip__text">${b.meaning}</p></div></div>`)
+    .map(
+      (b) => `<div class="gr-biz-tip__row">${b.icon ? iconHtml(b) : ""}<div>
+        <p class="gr-biz-tip__label">${b.label}</p>
+        <p class="gr-biz-tip__text">${b.meaning}</p></div></div>`
+    )
     .join("");
   document.body.appendChild(tipEl);
   tipFor = trigger;
@@ -174,13 +205,16 @@ function openBadgeTip(trigger) {
 export function wireBadgeTips() {
   if (document.__grBadgeTips) return;
   document.__grBadgeTips = true;
+  const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  let hoverTimer = 0;
+
   // Capture phase so the card link never sees the tap.
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest?.("[data-badge-tip]");
     if (!trigger) {
-      // A tap outside only closes the popover. Swallowing it keeps that
+      // A tap outside closes a pinned popover. Swallowing it keeps that
       // tap from also opening the card's listing.
-      if (tipEl && !tipEl.contains(e.target)) {
+      if (tipEl && tipPinned && !tipEl.contains(e.target)) {
         closeBadgeTip();
         e.preventDefault();
         e.stopPropagation();
@@ -189,9 +223,35 @@ export function wireBadgeTips() {
     }
     e.preventDefault();
     e.stopPropagation();
-    if (tipFor === trigger) closeBadgeTip();
-    else openBadgeTip(trigger);
+    clearTimeout(hoverTimer);
+    if (tipFor === trigger && tipPinned) return closeBadgeTip();
+    if (tipFor !== trigger) openBadgeTip(trigger);
+    tipPinned = true; // a click on a hover-opened popover keeps it open
   }, true);
+
+  if (canHover) {
+    document.addEventListener("mouseover", (e) => {
+      const trigger = e.target.closest?.("[data-badge-tip]");
+      if (!trigger || tipPinned || tipFor === trigger) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => openBadgeTip(trigger), 60);
+    });
+    document.addEventListener("mouseout", (e) => {
+      const trigger = e.target.closest?.("[data-badge-tip]");
+      if (!trigger || trigger.contains(e.relatedTarget)) return;
+      clearTimeout(hoverTimer);
+      if (!tipPinned && tipFor === trigger) closeBadgeTip();
+    });
+  }
+
+  document.addEventListener("focusin", (e) => {
+    const trigger = e.target.closest?.("button[data-badge-tip]");
+    if (trigger && tipFor !== trigger && !tipPinned) openBadgeTip(trigger);
+  });
+  document.addEventListener("focusout", (e) => {
+    const trigger = e.target.closest?.("button[data-badge-tip]");
+    if (trigger && tipFor === trigger && !tipPinned) closeBadgeTip();
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBadgeTip(); });
   window.addEventListener("scroll", closeBadgeTip, { passive: true, capture: true });
   window.addEventListener("resize", closeBadgeTip);
