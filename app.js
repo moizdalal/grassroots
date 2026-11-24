@@ -5091,28 +5091,34 @@ app.get("/api/cron/auto-release", async (req, res) => {
 });
 
 /* ── reply-time nudge ────────────────────────────────────────────
-   Once a day, find conversations where a business wrote last and the
-   consultant hasn't answered in REPLY_NUDGE_AFTER_H hours. Remind the
-   consultant once per waiting message: an in-app notification plus an
-   email. Only messages from the last REPLY_NUDGE_LOOKBACK_D days count,
-   so an old, finished conversation never sends a reminder. */
+   Once a day, email each consultant a single reminder that lists the
+   business messages they haven't answered. No in-app notification: most
+   people read Grassroots in a browser, so email is what they'll see.
+
+   A message counts once, on the first daily run after it passes
+   REPLY_NUDGE_AFTER_H hours unanswered. The cron runs every 24 hours, so
+   the window is [REPLY_NUDGE_AFTER_H, REPLY_NUDGE_AFTER_H + 24) hours old.
+   That needs no extra table, and nobody gets the same message twice.
+   The send key (consultant + date) stops a retried run from sending a
+   second email the same day. */
 const REPLY_NUDGE_AFTER_H = 20;
-const REPLY_NUDGE_LOOKBACK_D = 7;
+const REPLY_NUDGE_WINDOW_H = 24;
 
 function waitedLabel(ms) {
   const h = Math.floor(ms / 3600000);
   if (h < 48) return `${h} hours`;
-  const d = Math.floor(h / 24);
-  return `${d} days`;
+  return `${Math.floor(h / 24)} days`;
 }
 
 async function runReplyNudges(now = Date.now()) {
-  const since = new Date(now - REPLY_NUDGE_LOOKBACK_D * 86400000).toISOString();
-  const cutoff = now - REPLY_NUDGE_AFTER_H * 3600000;
+  const newest = now - REPLY_NUDGE_AFTER_H * 3600000;
+  const oldest = newest - REPLY_NUDGE_WINDOW_H * 3600000;
+  // Everything since the window opened, so a reply sent after the waiting
+  // message is still seen.
   const { data: messages, error } = await supabase
     .from("messages")
     .select("id, listing_id, sender_id, recipient_id, created_at")
-    .gte("created_at", since)
+    .gte("created_at", new Date(oldest).toISOString())
     .order("created_at", { ascending: true })
     .limit(10000);
   if (error) throw error;
@@ -5124,11 +5130,11 @@ async function runReplyNudges(now = Date.now()) {
     const pair = [m.sender_id, m.recipient_id].sort().join(":");
     latest.set(`${m.listing_id}:${pair}`, m);
   }
-  const waiting = [...latest.values()].filter((m) => new Date(m.created_at).getTime() <= cutoff);
-  const summary = { conversations: latest.size, waiting: waiting.length, nudged: 0 };
+  const waiting = [...latest.values()].filter((m) => new Date(m.created_at).getTime() < newest);
+  const summary = { conversations: latest.size, waiting: waiting.length, emailed: 0 };
   if (!waiting.length) return summary;
 
-  // Only business → consultant messages get a nudge.
+  // Only business → consultant messages count.
   const userIds = [...new Set(waiting.flatMap((m) => [m.sender_id, m.recipient_id]))];
   const listingIds = [...new Set(waiting.map((m) => m.listing_id))];
   const [{ data: profiles }, { data: listings }, { data: businesses }] = await Promise.all([
@@ -5140,29 +5146,25 @@ async function runReplyNudges(now = Date.now()) {
   const titleById = new Map((listings || []).map((l) => [l.id, l.title]));
   const bizNameById = new Map((businesses || []).map((b) => [b.user_id, b.business_name]));
 
+  const byConsultant = new Map();
   for (const m of waiting) {
     const sender = profileById.get(m.sender_id);
     const recipient = profileById.get(m.recipient_id);
     if (sender?.role !== "business_owner" || recipient?.role !== "consultant") continue;
-    const businessName = bizNameById.get(m.sender_id) || sender.full_name || "A business";
-    const title = titleById.get(m.listing_id) || "your project";
-    const waited = waitedLabel(now - new Date(m.created_at).getTime());
-    // The message id in the link makes notifyOnce send one nudge per
-    // waiting message. The inbox only reads the thread= part.
-    const link = `/inbox.html#thread=${m.listing_id}:${m.sender_id}&m=${m.id}`;
-    const { data: prior } = await supabase
-      .from("notifications").select("id")
-      .eq("user_id", m.recipient_id).eq("type", "reply_nudge").eq("link", link)
-      .limit(1);
-    if (prior?.length) continue;
-    await notifyUser(m.recipient_id, {
-      type: "reply_nudge",
-      title: `${businessName} is waiting on your reply`,
-      body: `They messaged you about "${title}" ${waited} ago. A quick reply keeps things moving, even if it's only to say when you'll have a full answer.`,
-      link,
-      email: { event: "reply_nudge", data: { title, businessName, waitedLabel: waited }, key: m.id },
+    if (!byConsultant.has(m.recipient_id)) byConsultant.set(m.recipient_id, []);
+    byConsultant.get(m.recipient_id).push({
+      businessName: bizNameById.get(m.sender_id) || sender.full_name || "A business",
+      title: titleById.get(m.listing_id) || "your project",
+      waitedLabel: waitedLabel(now - new Date(m.created_at).getTime()),
+      link: `/inbox.html#thread=${m.listing_id}:${m.sender_id}`,
     });
-    summary.nudged += 1;
+  }
+
+  const day = new Date(now).toISOString().slice(0, 10);
+  for (const [consultantId, items] of byConsultant) {
+    // One waiting message shows its listing title above the heading.
+    await emailUser(consultantId, "reply_nudge", { waiting: items, title: items.length === 1 ? items[0].title : undefined }, { key: `${consultantId}:${day}` });
+    summary.emailed += 1;
   }
   return summary;
 }

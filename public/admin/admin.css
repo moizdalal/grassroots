@@ -1574,6 +1574,5 @@ body.adm-body {
 }
 .adm-pb__steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.3rem; font-size: var(--type-meta); line-height: 1.5; color: var(--fo-text); }
 .adm-pb__outcomes { margin: 0; font-size: var(--type-meta); color: var(--fo-text-2); }
-.adm-pb__outcomes span { font-weight: 700; color: var(--fo-text); }
 .adm-pb .gr-btn { align-self: flex-start; }
 .adm-pb__rules { margin: 0 0 0.75rem; padding-left: 1.25rem; display: grid; gap: 0.3rem; font-size: var(--type-meta); line-height: 1.5; color: var(--fo-text); }

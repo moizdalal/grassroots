@@ -220,7 +220,8 @@ function totalUnread() {
 /* Consultants only: a tag on conversations where the business wrote
    last and is still waiting. It appears at 12 hours ("Reply soon") and
    turns warm at 24 ("Waiting on you"), matching the training's one-day
-   reply rule. The daily reply-nudge email goes out at 20 hours. */
+   reply rule. Separately, a once-a-day email lists the messages that
+   passed 20 hours unanswered. */
 function waitingTag(t) {
   if (state.myProfile?.role !== "consultant") return "";
   if (!t.messages.length || t.lastFromMe || t.otherProfile?.role !== "business_owner") return "";

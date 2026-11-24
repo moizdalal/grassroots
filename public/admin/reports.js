@@ -113,9 +113,9 @@ function playbookHtml(reason, { count = 0, withNoteButton = false } = {}) {
     <div class="adm-pb">
       <p class="adm-pb__meta"><span class="adm-pb-pri adm-pb-pri--${pb.priority}">${esc(p.label)}</span> Respond ${esc(p.within.toLowerCase())}</p>
       <p class="adm-pb__goal">${esc(pb.goal)}</p>
-      ${count >= 3 ? `<p class="adm-pb__warn">This person has ${count} reports. Read them all together before you decide.</p>` : ""}
+      ${count >= 3 ? `<p class="adm-pb__warn">This person has ${count} reports against them, so read all of them together before you decide.</p>` : ""}
       <ol class="adm-pb__steps">${pb.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      <p class="adm-pb__outcomes"><span>Usual outcomes:</span> ${pb.outcomes.map(esc).join(" · ")}</p>
+      <p class="adm-pb__outcomes">${esc(pb.outcomes)}</p>
       ${withNoteButton ? `<button type="button" class="gr-btn gr-btn--ghost gr-btn--sm" data-rep-template>Start the note from a template</button>` : ""}
     </div>`;
 }

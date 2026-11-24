@@ -198,11 +198,11 @@ Earned badges for businesses, rendered by `business-badges.js` from the `get_bus
 
 ### `.inbox__thread-waiting` — reply-time tag
 
-Consultants only (`waitingTag()` in `inbox.js`). It shows on a conversation where the business wrote last. At 12 hours it reads "Reply soon · 14h" in a muted outline. At 24 hours it turns `--fo-accent-warm` and reads "Waiting on you · 30h", matching the training's one-day reply rule. The daily reply-nudge job (`/api/cron/reply-nudges`, 9am ET) sends an in-app notification and an email once per message that has waited 20+ hours.
+Consultants only (`waitingTag()` in `inbox.js`). It shows on a conversation where the business wrote last. At 12 hours it reads "Reply soon · 14h" in a muted outline. At 24 hours it turns `--fo-accent-warm` and reads "Waiting on you · 30h", matching the training's one-day reply rule. Separately, the reply-nudge job (`/api/cron/reply-nudges`, 9am ET) sends each consultant at most one email a day. It lists every business message that passed 20 hours unanswered since the last run, and each message is only ever listed once. There's no in-app notification, because most people use Grassroots in a browser and see email first.
 
 ### `.adm-pb` — report playbook (admin)
 
-`report-playbook.js` holds the playbook: each report reason has a priority, a response deadline, a goal, steps, usual outcomes and a note template. An open report's drawer shows its playbook above Decide, and "Start the note from a template" fills an empty note. The Playbook button in the Reports header shows the whole guide. Priority chips: urgent uses `--fo-accent-warm`, high uses `--fo-accent-soft`, normal uses `--fo-surface-2`. Open reports sort urgent first, then oldest first.
+`report-playbook.js` holds the playbook: each report reason has a priority, a response deadline, a goal, steps, a sentence on the usual outcomes and a fill-in note. It's written in the same voice as the training lessons: full, plain sentences, no fragments. An open report's drawer shows its playbook above Decide, and "Start the note from a template" fills an empty note. The Playbook button in the Reports header shows the whole guide. Priority chips: urgent uses `--fo-accent-warm`, high uses `--fo-accent-soft`, normal uses `--fo-surface-2`. Open reports sort urgent first, then oldest first.
 
 ### `.tr-panel--slides` — training slideshow
 
