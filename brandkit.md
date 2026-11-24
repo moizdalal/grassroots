@@ -196,6 +196,14 @@ Earned badges for businesses, rendered by `business-badges.js` from the `get_bus
 - If the RPC fails, render nothing. Never fall back to `New`.
 - `?fakebadges=1` swaps in fixture data for previews.
 
+### `.inbox__thread-waiting` — reply-time tag
+
+Consultants only (`waitingTag()` in `inbox.js`). It shows on a conversation where the business wrote last. At 12 hours it reads "Reply soon · 14h" in a muted outline. At 24 hours it turns `--fo-accent-warm` and reads "Waiting on you · 30h", matching the training's one-day reply rule. The daily reply-nudge job (`/api/cron/reply-nudges`, 9am ET) sends an in-app notification and an email once per message that has waited 20+ hours.
+
+### `.adm-pb` — report playbook (admin)
+
+`report-playbook.js` holds the playbook: each report reason has a priority, a response deadline, a goal, steps, usual outcomes and a note template. An open report's drawer shows its playbook above Decide, and "Start the note from a template" fills an empty note. The Playbook button in the Reports header shows the whole guide. Priority chips: urgent uses `--fo-accent-warm`, high uses `--fo-accent-soft`, normal uses `--fo-surface-2`. Open reports sort urgent first, then oldest first.
+
 ### `.tr-panel--slides` — training slideshow
 
 Each training module (`renderModule()` in `training.js`) is a slideshow: a cover slide with the module goal and a clickable lesson list, then one lesson per slide.
