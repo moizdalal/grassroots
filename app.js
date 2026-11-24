@@ -89,6 +89,7 @@ const REGION_BLOCK_ALLOW_PATHS = new Set([
   "/webhooks/stripe",
   "/api/webhooks/stripe",
   "/api/cron/auto-release",
+  "/api/cron/reply-nudges",
   "/api/csp-report",
   "/region-unavailable.html",
   "/region-unavailable",
@@ -5086,6 +5087,99 @@ app.get("/api/cron/auto-release", async (req, res) => {
   } catch (err) {
     console.error("[auto-release] run failed:", err);
     return res.status(500).json({ error: "Auto-release run failed" });
+  }
+});
+
+/* ── reply-time nudge ────────────────────────────────────────────
+   Once a day, find conversations where a business wrote last and the
+   consultant hasn't answered in REPLY_NUDGE_AFTER_H hours. Remind the
+   consultant once per waiting message: an in-app notification plus an
+   email. Only messages from the last REPLY_NUDGE_LOOKBACK_D days count,
+   so an old, finished conversation never sends a reminder. */
+const REPLY_NUDGE_AFTER_H = 20;
+const REPLY_NUDGE_LOOKBACK_D = 7;
+
+function waitedLabel(ms) {
+  const h = Math.floor(ms / 3600000);
+  if (h < 48) return `${h} hours`;
+  const d = Math.floor(h / 24);
+  return `${d} days`;
+}
+
+async function runReplyNudges(now = Date.now()) {
+  const since = new Date(now - REPLY_NUDGE_LOOKBACK_D * 86400000).toISOString();
+  const cutoff = now - REPLY_NUDGE_AFTER_H * 3600000;
+  const { data: messages, error } = await supabase
+    .from("messages")
+    .select("id, listing_id, sender_id, recipient_id, created_at")
+    .gte("created_at", since)
+    .order("created_at", { ascending: true })
+    .limit(10000);
+  if (error) throw error;
+
+  // Latest message per conversation (listing + the two people).
+  const latest = new Map();
+  for (const m of messages || []) {
+    if (!m.listing_id || !m.sender_id || !m.recipient_id) continue;
+    const pair = [m.sender_id, m.recipient_id].sort().join(":");
+    latest.set(`${m.listing_id}:${pair}`, m);
+  }
+  const waiting = [...latest.values()].filter((m) => new Date(m.created_at).getTime() <= cutoff);
+  const summary = { conversations: latest.size, waiting: waiting.length, nudged: 0 };
+  if (!waiting.length) return summary;
+
+  // Only business → consultant messages get a nudge.
+  const userIds = [...new Set(waiting.flatMap((m) => [m.sender_id, m.recipient_id]))];
+  const listingIds = [...new Set(waiting.map((m) => m.listing_id))];
+  const [{ data: profiles }, { data: listings }, { data: businesses }] = await Promise.all([
+    supabase.from("profiles").select("id, role, full_name").in("id", userIds),
+    supabase.from("listings").select("id, title").in("id", listingIds),
+    supabase.from("business_profiles").select("user_id, business_name").in("user_id", userIds),
+  ]);
+  const profileById = new Map((profiles || []).map((p) => [p.id, p]));
+  const titleById = new Map((listings || []).map((l) => [l.id, l.title]));
+  const bizNameById = new Map((businesses || []).map((b) => [b.user_id, b.business_name]));
+
+  for (const m of waiting) {
+    const sender = profileById.get(m.sender_id);
+    const recipient = profileById.get(m.recipient_id);
+    if (sender?.role !== "business_owner" || recipient?.role !== "consultant") continue;
+    const businessName = bizNameById.get(m.sender_id) || sender.full_name || "A business";
+    const title = titleById.get(m.listing_id) || "your project";
+    const waited = waitedLabel(now - new Date(m.created_at).getTime());
+    // The message id in the link makes notifyOnce send one nudge per
+    // waiting message. The inbox only reads the thread= part.
+    const link = `/inbox.html#thread=${m.listing_id}:${m.sender_id}&m=${m.id}`;
+    const { data: prior } = await supabase
+      .from("notifications").select("id")
+      .eq("user_id", m.recipient_id).eq("type", "reply_nudge").eq("link", link)
+      .limit(1);
+    if (prior?.length) continue;
+    await notifyUser(m.recipient_id, {
+      type: "reply_nudge",
+      title: `${businessName} is waiting on your reply`,
+      body: `They messaged you about "${title}" ${waited} ago. A quick reply keeps things moving, even if it's only to say when you'll have a full answer.`,
+      link,
+      email: { event: "reply_nudge", data: { title, businessName, waitedLabel: waited }, key: m.id },
+    });
+    summary.nudged += 1;
+  }
+  return summary;
+}
+
+// Vercel Cron calls this daily with `Authorization: Bearer $CRON_SECRET`.
+app.get("/api/cron/reply-nudges", async (req, res) => {
+  const secret = envTrim("CRON_SECRET");
+  if (!secret) return res.status(503).json({ error: "CRON_SECRET not configured" });
+  if (req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: "unauthorized" });
+  if (!supabase) return res.status(503).json({ error: "Database not configured" });
+  try {
+    const summary = await runReplyNudges();
+    console.log("[reply-nudges]", JSON.stringify(summary));
+    return res.json({ ok: true, ...summary });
+  } catch (err) {
+    console.error("[reply-nudges] run failed:", err);
+    return res.status(500).json({ error: "Reply nudge run failed" });
   }
 });
 

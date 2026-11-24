@@ -7967,6 +7967,25 @@ body.inbox-page .inbox {
   font-style: normal;
 }
 
+/* Consultants: "Reply soon" at 12h, "Waiting on you" at 24h (inbox.js
+   waitingTag). Warm accent only once the one-day reply rule is broken. */
+.inbox__thread-waiting {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--fo-line-strong);
+  border-radius: 999px;
+  font-size: var(--type-eyebrow);
+  font-weight: 700;
+  color: var(--fo-text-2);
+  white-space: nowrap;
+}
+.inbox__thread-waiting.is-late {
+  border-color: color-mix(in srgb, var(--fo-accent-warm) 55%, transparent);
+  background: color-mix(in srgb, var(--fo-accent-warm) 12%, transparent);
+  color: var(--fo-accent-warm);
+}
+
 .inbox__thread-preview {
   font-size: var(--type-meta);  overflow: hidden;
   text-overflow: ellipsis;
