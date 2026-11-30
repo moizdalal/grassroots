@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="/grassroots.css?v=3" />
     <link rel="stylesheet" href="/field-office.css?v=4" />
     <link rel="stylesheet" href="/home/nav.css?v=7" />
-    <link rel="stylesheet" href="/home/for-students.css?v=67" />
+    <link rel="stylesheet" href="/home/for-students.css?v=68" />
     <script src="/theme.js?v=2"></script>
     <script src="/cookie-banner.js" defer></script>
     <script src="/home/theme-default.js?v=2"></script>
@@ -211,7 +211,7 @@
                       <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#6b4a33">GL</span><b>Grace Liu</b><span class="fs-dir__spec">Data and inventory</span><span class="fs-dir__chips"><span>Airtable</span><span>Reports</span></span><span class="fs-dir__pk">2 packages</span></div>
                   </div>
                   <div class="fs-reach">
-                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span><span><b>Side Street Coffee</b>Our Instagram is pretty quiet. Could you help?</span></div>
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span><span><b>Side Street Coffee</b>Our Instagram is pretty quiet. We'd love your Profile refresh.<span class="fs-reach__offer"><span>Profile refresh</span><b>$90</b></span><span class="fs-reach__btns"><span class="fs-reach__accept">Accept</span><span class="fs-reach__reply">Reply</span></span></span></div>
                     <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.5-2.6.1-4.6 0-4.6s1.5 2 0 4.6zM14.1 9.3c2.4-1.7 4.5-.4 4.5-.4s-1.6 2.4-4.5 1.6zM9.9 9.3C7.5 7.6 5.4 8.9 5.4 8.9s1.6 2.4 4.5 1.6z"/><path d="M12 12.2V21"/></svg></span><span><b>Bloom Bakery</b>Do you make TikToks for bakeries?</span></div>
                     <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 12c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 12c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 16.5c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 16.5c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4z"/></svg></span><span><b>Rooster &amp; Rye</b>We'd love monthly posts. Are you free this spring?</span></div>
                   </div>
@@ -637,6 +637,7 @@
         var reach = ui.querySelector('.fs-reach');
         var reachMsgs = ui.querySelectorAll('.fs-reach__msg');
         var badge = ui.querySelector('.fs-mk__badge');
+        var accept = ui.querySelector('.fs-reach__accept');
         var toast = root.querySelector('.fs-laptop__toast');
         var toastText = root.querySelector('.fs-laptop__toast-text');
         var LINE = 'I make Instagram and TikTok content that gets local cafes noticed.';
@@ -726,6 +727,8 @@
           publish.textContent = 'Publish profile';
           dir.classList.remove('is-reach');
           showReach(0);
+          accept.classList.remove('is-done');
+          accept.textContent = 'Accept';
         }
         async function loop() {
           for (;;) {
@@ -784,9 +787,20 @@
               showReach(m);
               await wait(850);
             }
-            await wait(1200);
-            await say('3 businesses messaged you', 2200);
-            await wait(800);
+            await wait(900);
+            await say('3 businesses messaged you', 1800);
+            // she accepts the coffee shop's offer for her package
+            cursor.style.transform = 'translate(760px, 470px)';
+            cursor.classList.remove('is-hidden');
+            await wait(300);
+            moveTo(accept, accept.offsetWidth / 2, 10);
+            await wait(1000);
+            await click();
+            accept.classList.add('is-done');
+            accept.textContent = 'Accepted ✓';
+            await wait(500);
+            await say('Offer accepted · Side Street Coffee, $90', 2200);
+            await wait(900);
             dir.classList.add('is-leaving');
             await wait(600);
           }
