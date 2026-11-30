@@ -497,6 +497,33 @@
       .fs-dir__chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
       .fs-dir__chips span { padding: 3px 9px; border: 1px solid var(--fo-line-strong); border-radius: 999px; font-size: 11px; color: var(--fo-text-2); }
       .fs-dir__pk { font-size: 11.5px; font-weight: 700; color: var(--fo-text-2); }
+      /* businesses reach out: messages pop up beside the student's card
+         while the other students fade back */
+      .fs-dir__card { transition: opacity 0.5s ease; }
+      .fs-dir.is-reach .fs-dir__card:not(.fs-dir__card--me) { opacity: 0.3; }
+      .fs-reach { position: absolute; left: 470px; top: 100px; width: 300px; display: flex; flex-direction: column; gap: 10px; }
+      .fs-reach__msg {
+        display: flex; gap: 10px; align-items: flex-start;
+        padding: 12px 14px; border-radius: 16px 16px 16px 4px;
+        background: var(--fo-surface); border: 1px solid var(--fo-line-strong);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        font-size: 12.5px; line-height: 1.4; color: var(--fo-text-2);
+        opacity: 0; transform: translateX(28px) scale(0.96);
+        transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+      }
+      [data-theme="light"] .fs-reach__msg { box-shadow: 0 14px 30px rgba(20, 32, 26, 0.14); }
+      .fs-reach__msg b { display: block; font-size: 13.5px; color: var(--fo-text); }
+      .fs-reach__msg.is-on { opacity: 1; transform: none; }
+      .fs-reach .fs-mk__logo { width: 28px; height: 28px; border-radius: 8px; margin-top: 1px; }
+      .fs-mk__msgs { position: relative; }
+      .fs-mk__badge {
+        position: absolute; top: -9px; right: -13px;
+        min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px;
+        background: var(--fo-accent); color: var(--fo-accent-on);
+        font-size: 10.5px; font-weight: 800; font-style: normal; line-height: 17px; text-align: center;
+        opacity: 0; transform: scale(0.6); transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      .fs-mk__badge.is-on { opacity: 1; transform: none; }
       .fs-mk__cursor { transition: transform 0.8s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.3s ease; }
       .fs-mk__cursor.is-hidden { opacity: 0; }
 

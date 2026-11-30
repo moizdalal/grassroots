@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="/grassroots.css?v=3" />
     <link rel="stylesheet" href="/field-office.css?v=4" />
     <link rel="stylesheet" href="/home/nav.css?v=7" />
-    <link rel="stylesheet" href="/home/for-students.css?v=66" />
+    <link rel="stylesheet" href="/home/for-students.css?v=67" />
     <script src="/theme.js?v=2"></script>
     <script src="/cookie-banner.js" defer></script>
     <script src="/home/theme-default.js?v=2"></script>
@@ -161,7 +161,7 @@
               <div class="fs-laptop__ui">
                 <div class="fs-mk__nav">
                   <span class="fs-mk__brand"><span class="fs-mk__brand-mark"><svg viewBox="0 0 163 275" fill="currentColor" aria-hidden="true"><path transform="translate(72, 130)" d="M19 10.15C19 4.54431 14.7467 0 9.5 0C4.25329 0 0 4.54431 0 10.15C7.91804 91.2467 8.44249 120.691 0 134.85C0 140.456 4.25329 145 9.5 145C14.7467 145 19 140.456 19 134.85C16.2169 71.2734 12.3479 23.288 19 10.15Z"/><path transform="translate(0, 65)" d="M84 87C21 71.5333 -6.5625 42.5333 1.3125 0C56.4375 3.86667 84 32.8667 84 87Z"/><path transform="translate(82, 0)" d="M0 147C48.6 116.053 75.6 67.0526 81 0C27 5.1579 0 54.1579 0 147Z"/></svg></span>grassroots</span>
-                  <span class="fs-mk__links"><b>My profile</b><span>Messages</span><span>My projects</span></span>
+                  <span class="fs-mk__links"><b>My profile</b><span class="fs-mk__msgs">Messages<i class="fs-mk__badge"></i></span><span>My projects</span></span>
                   <span class="fs-mk__me">MR</span>
                 </div>
                 <div class="fs-stage">
@@ -193,7 +193,8 @@
                     </div>
                   </div>
                 </div>
-                <!-- 2. zoom out: their card among other students with other specialties -->
+                <!-- 2. zoom out: their card among other students with other specialties,
+                     then businesses reach out to them -->
                 <div class="fs-dir">
                   <div class="fs-mk__head">
                     <b>Students near you</b>
@@ -208,6 +209,11 @@
                       <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#7a5a9e">NO</span><b>Nina Ortiz</b><span class="fs-dir__spec">Online stores</span><span class="fs-dir__chips"><span>Shopify</span><span>Listings</span></span><span class="fs-dir__pk">3 packages</span></div>
                       <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#8a6d2f">LM</span><b>Leo Martin</b><span class="fs-dir__spec">Booking and email</span><span class="fs-dir__chips"><span>Calendly</span><span>Newsletters</span></span><span class="fs-dir__pk">2 packages</span></div>
                       <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#6b4a33">GL</span><b>Grace Liu</b><span class="fs-dir__spec">Data and inventory</span><span class="fs-dir__chips"><span>Airtable</span><span>Reports</span></span><span class="fs-dir__pk">2 packages</span></div>
+                  </div>
+                  <div class="fs-reach">
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span><span><b>Side Street Coffee</b>Our Instagram is pretty quiet. Could you help?</span></div>
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.5-2.6.1-4.6 0-4.6s1.5 2 0 4.6zM14.1 9.3c2.4-1.7 4.5-.4 4.5-.4s-1.6 2.4-4.5 1.6zM9.9 9.3C7.5 7.6 5.4 8.9 5.4 8.9s1.6 2.4 4.5 1.6z"/><path d="M12 12.2V21"/></svg></span><span><b>Bloom Bakery</b>Do you make TikToks for bakeries?</span></div>
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 12c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 12c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 16.5c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 16.5c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4z"/></svg></span><span><b>Rooster &amp; Rye</b>We'd love monthly posts. Are you free this spring?</span></div>
                   </div>
                 </div>
                 </div>
@@ -628,6 +634,9 @@
         var cardPkgs = ui.querySelectorAll('.fs-ed__card-pkg');
         var publish = ui.querySelector('.fs-ed__publish');
         var cursor = ui.querySelector('.fs-mk__cursor');
+        var reach = ui.querySelector('.fs-reach');
+        var reachMsgs = ui.querySelectorAll('.fs-reach__msg');
+        var badge = ui.querySelector('.fs-mk__badge');
         var toast = root.querySelector('.fs-laptop__toast');
         var toastText = root.querySelector('.fs-laptop__toast-text');
         var LINE = 'I make Instagram and TikTok content that gets local cafes noticed.';
@@ -649,6 +658,13 @@
           var x = me.offsetWidth / 2, y = me.offsetHeight / 2, n = me;
           while (n && n !== dir) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
           dir.style.transformOrigin = x + 'px ' + y + 'px';
+          reach.style.left = (x + me.offsetWidth / 2 + 14) + 'px';
+          reach.style.top = (y - me.offsetHeight / 2) + 'px';
+        }
+        function showReach(n) {
+          for (var i = 0; i < reachMsgs.length; i++) reachMsgs[i].classList.toggle('is-on', i < n);
+          badge.textContent = n ? String(n) : '';
+          badge.classList.toggle('is-on', n > 0);
         }
         function fillAll() {
           headline.textContent = LINE; line.textContent = LINE;
@@ -660,7 +676,9 @@
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           fillAll();
           ed.classList.add('is-out');
-          dir.classList.add('is-in', 'is-zoomed', 'is-static');
+          dir.classList.add('is-in', 'is-zoomed', 'is-static', 'is-reach');
+          zoomOrigin();
+          showReach(reachMsgs.length);
           return;
         }
 
@@ -706,6 +724,8 @@
           for (var i = 0; i < names.length; i++) { names[i].textContent = ''; prices[i].textContent = ''; cardPkgs[i].classList.remove('is-on'); }
           publish.classList.remove('is-sent');
           publish.textContent = 'Publish profile';
+          dir.classList.remove('is-reach');
+          showReach(0);
         }
         async function loop() {
           for (;;) {
@@ -756,9 +776,17 @@
             dir.classList.add('is-in');
             await wait(80);
             dir.classList.add('is-zoomed');
-            await wait(2600);
-            await say('New message · Side Street Coffee', 2200);
-            await wait(1400);
+            await wait(2300);
+            // businesses reach out
+            dir.classList.add('is-reach');
+            await wait(400);
+            for (var m = 1; m <= reachMsgs.length; m++) {
+              showReach(m);
+              await wait(850);
+            }
+            await wait(1200);
+            await say('3 businesses messaged you', 2200);
+            await wait(800);
             dir.classList.add('is-leaving');
             await wait(600);
           }
