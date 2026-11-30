@@ -1,11 +1,11 @@
 # Projects
 
-> A project is the work that runs after a business accepts a bid on their listing. It covers the kickoff meeting, the working window, the final review, and closing the loop on payment.
+> A project is the work that runs after an offer is accepted, whether it started from a search, a message, or a posted project. It covers the kickoff meeting, the working window, the final review, and closing the loop on payment.
 
 ## The lifecycle
 
 ```
-bid accepted  →  kickoff scheduling  →  work in progress  →  review  →  released
+offer accepted  →  kickoff scheduling  →  work in progress  →  review  →  released
 ```
 
 Each stage has its own UI on the project page (`/engagement.html?bid=...`).
@@ -27,7 +27,7 @@ Once the time is confirmed, the project status flips to `scheduled`.
 
 Between the kickoff and the wrap, the project page has:
 
-- A **messaging thread** between owner and consultant (separate from the bid-time chat — see [messaging](./messaging.md))
+- A **messaging thread** between owner and consultant (the same conversation you started before the offer — see [messaging](./messaging.md))
 - **Meeting summary** — confirmed time + calendar invite download
 - **Owner actions** — review other offers (does nothing destructive), close opportunity, work-completed button
 
@@ -47,7 +47,7 @@ Both are required. The review can't be edited later, so save the click for when 
 - Live chat during the project
 - The meeting time and calendar invite
 - A read-only "project closing" status once the owner submits their review
-- A "released" notification when the bid hits its final state
+- A "released" notification when the payment hits its final state
 
 Consultants don't review the business owner today.
 
@@ -55,7 +55,7 @@ Consultants don't review the business owner today.
 
 | Status | Meaning |
 |---|---|
-| `awaiting_owner` | Bid accepted, owner needs to mark availability |
+| `awaiting_owner` | Offer accepted, owner needs to mark availability |
 | `awaiting_consultant` | Owner shared availability, consultant needs to pick a time |
 | `scheduled` | Meeting time locked in |
 | `completed` | Owner submitted review |
@@ -65,11 +65,11 @@ Consultants don't review the business owner today.
 If the project needs to stop early, the [refund policy](./payments-and-payouts.md#refunds) applies:
 
 - Within 24 hours of paying for a one-time job, the owner can cancel from the project page for a full refund
-- After that, while the payment is still held, email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the bid ID. We review it and release it, send it back for a redo, or refund you
+- After that, while the payment is still held, email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the link to the project. We review it and release it, send it back for a redo, or refund you
 - Once the payment is released, it's final
 
 ## FAQ
 
 - **Can we reschedule the kickoff?** The owner can re-mark availability to nudge the consultant to a new time. There's no formal "reschedule" button yet.
 - **What if the consultant ghosts?** Contact us while the payment is still held. We'll review it and refund what wasn't delivered.
-- **Can I have multiple active projects with the same business?** Yes — they'd post separate listings, and you'd bid on each.
+- **Can I have multiple active projects with the same business?** Yes — each accepted offer becomes its own project.

@@ -4,7 +4,7 @@
 
 ## Content rules
 
-What's not allowed on listings, bids, profiles, or messages:
+What's not allowed on profiles, packages, offers, posted projects, or messages:
 
 - **Harassment** — slurs, threats, targeted abuse
 - **Identifying private info** about another user (doxxing)
@@ -19,7 +19,7 @@ Violations land you a warning, a temporary suspension, or a permanent ban depend
 
 Consultants and business owners are both expected to keep work inside what was agreed. Specifically:
 
-- **Scope creep**: owners can't expand the deliverable after acceptance. Add new work as a new listing.
+- **Scope creep**: owners can't expand the deliverable after acceptance. Add new work as a new offer.
 - **Out-of-platform payments**: don't route payments outside Grassroots. It skips the payment hold, refunds, and tax reporting, and it ends accounts.
 - **Side-channel solicitation**: for 12 months after you meet someone on Grassroots, don't move paid work with them off-platform. See [section 11 of the terms](/terms.html#non-circumvention).
 
@@ -30,7 +30,7 @@ If either side feels the scope is being abused, contact us — we'll mediate or 
 This is the same policy as [section 7 of the terms](/terms.html#refunds). If anything here differs, the terms win.
 
 1. **Within 24 hours (one-time jobs):** cancel from the project page for a full refund. This only works while the payment is still held.
-2. **After 24 hours, before release:** report a problem from the project page during your 14-day review, or email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the bid ID. This is also the only route for proposal fees, service fees, and retainer periods. The payment locks while we review. We then decide one of three things:
+2. **After 24 hours, before release:** report a problem from the project page during your 14-day review, or email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the link to the project. This is also the only route for proposal fees, service fees, and retainer periods. The payment locks while we review. We then decide one of three things:
    - **The work meets scope:** it's released to the consultant.
    - **It falls short but can be fixed:** the consultant has 5 days to redo it once, or give the money back. A give-back refunds you minus card-processing fees. No answer in 5 days counts as a give-back.
    - **Scope was breached:** you get a full refund. The consultant gets nothing.
@@ -45,7 +45,7 @@ Refunds land on your original card, usually within 5–10 business days.
 This matches [section 21 of the terms](/terms.html#user-disputes).
 
 1. Try to sort it out in the inbox first.
-2. No agreement after 7 days? Email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the bid ID and both sides.
+2. No agreement after 7 days? Email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the link to the project and both sides.
 3. We review the messages, deliverables, and timestamps, and mediate. Mediation isn't binding.
 4. If we're still holding the payment, we resolve it the same way as a reported problem (see refunds above). That decision covers the held money only.
 5. Contact us before filing a chargeback. While a card dispute is open, we don't release that payment.
@@ -62,7 +62,7 @@ Reviews are not editable. If you submitted one with mistakes, contact us.
 
 What we store:
 - Account info (name, email, phone, role)
-- Listings, bids, messages, reviews
+- Profiles, packages, offers, posted projects, messages, reviews
 - Payment metadata via Stripe (we don't see card numbers)
 - Profile content you upload (photo, resume, work samples)
 
@@ -77,7 +77,7 @@ You can request your data or account deletion from settings, or by emailing moiz
 
 Found something wrong? Email **moiz@grassroots-marketplace.com** with:
 - What happened
-- A link or ID (bid ID, listing URL, etc.)
+- A link (profile, offer, project, etc.)
 - Screenshots if relevant
 
 We read every report and respond within 2 business days.

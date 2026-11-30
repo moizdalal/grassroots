@@ -5,12 +5,14 @@
 const ARTICLES = [
   { slug: "README", title: "Overview", group: "start" },
   { slug: "accounts-and-roles", title: "Accounts & roles", group: "start" },
-  { slug: "profile-and-portfolio", title: "Your profile", group: "start" },
+  { slug: "profile-and-portfolio", title: "Your profile and packages", group: "start" },
 
-  { slug: "listings", title: "Listings", group: "businesses" },
+  { slug: "finding-students", title: "Finding a consultant", group: "businesses" },
+  { slug: "listings", title: "Posting a project", group: "businesses" },
   { slug: "reviews-and-ratings", title: "Reviews and ratings", group: "businesses" },
 
-  { slug: "bids", title: "Bids", group: "consultants" },
+  { slug: "offers", title: "Offers", group: "consultants" },
+  { slug: "bids", title: "Bids are now offers", group: "consultants" },
   { slug: "stripe-onboarding", title: "Stripe onboarding", group: "consultants" },
   { slug: "stage-progression", title: "Stage progression", group: "consultants" },
 

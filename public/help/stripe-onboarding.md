@@ -1,6 +1,6 @@
 # Stripe onboarding
 
-> Consultants need a verified Stripe account before they can submit bids. Grassroots uses Stripe's **embedded onboarding** — you stay on Grassroots the whole time, you just fill out a few stripe-rendered forms.
+> Consultants need a verified Stripe account before they can send or accept offers. Grassroots uses Stripe's **embedded onboarding** — you stay on Grassroots the whole time, you just fill out a few stripe-rendered forms.
 
 ## Who needs this
 
@@ -28,7 +28,7 @@ Grassroots **never sees this data** — it goes directly from your browser to St
 4. Link a bank — Stripe uses financial connections (log in to your bank in-line) or accepts manual routing + account numbers
 5. When Stripe accepts, your account flips to **active**
 
-Once active, you can bid on listings.
+Once active, you can send offers and accept offers businesses send you.
 
 ## States you may see
 
@@ -37,7 +37,7 @@ Once active, you can bid on listings.
 | **Not started** | No Stripe account yet | Click "set up payouts" |
 | **Finish setting up your account** | Started but missing info | Fill the listed items in the form |
 | **Verification in progress** | Submitted, Stripe is reviewing | Wait — usually minutes, sometimes a day |
-| **Payouts active** | Verified, ready to receive bids | Nothing — you're set |
+| **Payouts active** | Verified, ready to send and accept offers | Nothing — you're set |
 
 If Stripe needs more info days later (e.g., a follow-up ID document), the status flips back to "finish setting up" and you'll get a notification.
 
@@ -60,7 +60,7 @@ The **account-management** panel on that page is stripe-rendered and reflects wh
 
 ## FAQ
 
-- **I'm not a us resident — can I still bid?** Not yet. Stripe Connect on Grassroots is us-only for now.
+- **I'm not a us resident — can I still send offers?** Not yet. Stripe Connect on Grassroots is us-only for now.
 - **Do I need an LLC / business entity?** No. Stripe treats most consultants as "individual / sole proprietor," which is fine.
 - **Why did Stripe ask for my SSN?** Payment platforms must collect a tax ID to report payee earnings to the irs. Stripe collects it once at onboarding.
-- **What if I forget to set up payouts and submit a bid?** You can't — the submit button is disabled until your Stripe account reads `active`.
+- **What if I forget to set up payouts and try to send an offer?** You can't — the send and accept buttons are disabled until your Stripe account reads `active`. Businesses can still find you and message you.
