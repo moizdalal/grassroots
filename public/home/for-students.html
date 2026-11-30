@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="/grassroots.css?v=3" />
     <link rel="stylesheet" href="/field-office.css?v=4" />
     <link rel="stylesheet" href="/home/nav.css?v=7" />
-    <link rel="stylesheet" href="/home/for-students.css?v=64" />
+    <link rel="stylesheet" href="/home/for-students.css?v=66" />
     <script src="/theme.js?v=2"></script>
     <script src="/cookie-banner.js" defer></script>
     <script src="/home/theme-default.js?v=2"></script>
@@ -148,11 +148,11 @@
             </p>
           </div>
 
-          <!-- a laptop showing the student's own profile, the way businesses
-               see it when they search. A message from a business comes in, the
-               cursor opens it, types an offer and sends it; then "accepted" and
-               "paid" notifications pop up, and it loops (script below). It opens
-               by itself, then clicking anywhere on it closes and reopens the lid. -->
+          <!-- a laptop where a student builds their profile (what they do,
+               strengths, packages) while a preview card fills in, publishes it,
+               then the view zooms out to a grid of students with other
+               specialties, and it loops (script below). It opens by itself, then
+               clicking anywhere on it closes and reopens the lid. -->
           <div class="fs-laptop fs-reveal">
             <button type="button" class="fs-laptop__toggle" aria-label="Close the laptop">
               <span class="fs-laptop__hint" aria-hidden="true">Click to open</span>
@@ -161,44 +161,55 @@
               <div class="fs-laptop__ui">
                 <div class="fs-mk__nav">
                   <span class="fs-mk__brand"><span class="fs-mk__brand-mark"><svg viewBox="0 0 163 275" fill="currentColor" aria-hidden="true"><path transform="translate(72, 130)" d="M19 10.15C19 4.54431 14.7467 0 9.5 0C4.25329 0 0 4.54431 0 10.15C7.91804 91.2467 8.44249 120.691 0 134.85C0 140.456 4.25329 145 9.5 145C14.7467 145 19 140.456 19 134.85C16.2169 71.2734 12.3479 23.288 19 10.15Z"/><path transform="translate(0, 65)" d="M84 87C21 71.5333 -6.5625 42.5333 1.3125 0C56.4375 3.86667 84 32.8667 84 87Z"/><path transform="translate(82, 0)" d="M0 147C48.6 116.053 75.6 67.0526 81 0C27 5.1579 0 54.1579 0 147Z"/></svg></span>grassroots</span>
-                  <span class="fs-mk__links"><b>My profile</b><span class="fs-mk__msgs">Messages<i class="fs-mk__badge">1</i></span><span>My projects</span></span>
+                  <span class="fs-mk__links"><b>My profile</b><span>Messages</span><span>My projects</span></span>
                   <span class="fs-mk__me">MR</span>
                 </div>
-                <div class="fs-mk__page">
+                <div class="fs-stage">
+                <!-- 1. the student builds their profile, with a live preview -->
+                <div class="fs-ed">
                   <div class="fs-mk__head">
-                    <b>Your profile</b>
-                    <span>This is what businesses see when they search for help.</span>
+                    <b>Build your profile</b>
+                    <span>Tell businesses what you're great at, and they'll find you when they need it.</span>
                   </div>
-                  <div class="fs-pf">
-                    <div class="fs-pf__side fs-mk__card" style="--i: 0">
-                      <span class="fs-pf__ava">MR</span>
-                      <b class="fs-pf__name">Maya Rodriguez</b>
-                      <span class="fs-pf__meta">Marketing · State College</span>
-                      <span class="fs-pf__meta"><span class="fs-pf__star">★</span> <b>4.9</b> (6 reviews)</span>
-                      <p class="fs-pf__line">I make Instagram and TikTok content that gets local cafes and shops noticed.</p>
-                      <span class="fs-pf__label">Strengths</span>
-                      <span class="fs-pf__chips"><span>Instagram</span><span>Content creation</span><span>TikTok</span><span>Captions</span></span>
+                  <div class="fs-ed__grid">
+                    <div class="fs-ed__form">
+                      <label>What you do</label>
+                      <span class="fs-mk__input fs-ed__headline"></span>
+                      <label>Strengths</label>
+                      <span class="fs-ed__chips"><span data-pick>Instagram</span><span data-pick>Content creation</span><span>Websites</span><span data-pick>TikTok</span><span>Logos</span><span data-pick>Captions</span><span>Bookkeeping</span><span>Photos</span></span>
+                      <label>Packages</label>
+                      <span class="fs-ed__pkg"><span class="fs-mk__input fs-ed__pkg-name"></span><span class="fs-mk__input fs-ed__pkg-price"></span></span>
+                      <span class="fs-ed__pkg"><span class="fs-mk__input fs-ed__pkg-name"></span><span class="fs-mk__input fs-ed__pkg-price"></span></span>
+                      <span class="fs-mk__submit fs-ed__publish">Publish profile</span>
                     </div>
-                    <div class="fs-pf__main">
-                      <span class="fs-pf__label">Packages</span>
-                      <div class="fs-pf__pkgs">
-                        <div class="fs-pf__pkg fs-mk__card" style="--i: 1"><b>Profile refresh</b><span>New bio, highlights and grid</span><span class="fs-pf__price">$90</span><span class="fs-pf__kind">One-time</span></div>
-                        <div class="fs-pf__pkg fs-mk__card" style="--i: 2"><b>TikTok starter</b><span>Six short videos</span><span class="fs-pf__price">$180</span><span class="fs-pf__kind">One-time</span></div>
-                        <div class="fs-pf__pkg fs-mk__card" style="--i: 3"><b>Monthly posts</b><span>Twelve posts with captions</span><span class="fs-pf__price">$320/mo</span><span class="fs-pf__kind">Monthly</span></div>
-                      </div>
-                      <span class="fs-pf__label">Past work</span>
-                      <div class="fs-pf__past fs-mk__card" style="--i: 4"><span class="fs-pf__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Instagram for Bloom Bakery</b>Twelve posts and new highlights · 5 stars</span></div>
+                    <div class="fs-ed__card">
+                      <span class="fs-dir__ava" style="background:#b5673a">MR</span>
+                      <b class="fs-ed__name">Maya Rodriguez</b>
+                      <span class="fs-dir__spec">Marketing · State College</span>
+                      <p class="fs-ed__card-line"></p>
+                      <span class="fs-ed__card-chips"></span>
+                      <span class="fs-ed__card-pkg"><span>Profile refresh</span><b>$90</b></span>
+                      <span class="fs-ed__card-pkg"><span>Monthly posts</span><b>$320/mo</b></span>
                     </div>
                   </div>
                 </div>
-                <div class="fs-mk__panel">
-                  <span class="fs-mk__panel-biz"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span>Side Street Coffee</span>
-                  <p class="fs-mk__bubble">Hi Maya! Our Instagram is pretty quiet and we're not sure what we need. Could you help?</p>
-                  <label>Your offer</label>
-                  <span class="fs-mk__input fs-mk__amount"></span>
-                  <label>What you'll do</label>
-                  <span class="fs-mk__input fs-mk__input--tall fs-mk__pitch"></span>
-                  <span class="fs-mk__submit">Send offer</span>
+                <!-- 2. zoom out: their card among other students with other specialties -->
+                <div class="fs-dir">
+                  <div class="fs-mk__head">
+                    <b>Students near you</b>
+                    <span>Businesses search by what they need, and the students who fit show up first.</span>
+                  </div>
+                  <div class="fs-dir__grid">
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#3b6b4f">CT</span><b>Chris Thompson</b><span class="fs-dir__spec">Websites</span><span class="fs-dir__chips"><span>Squarespace</span><span>Wix</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card fs-dir__card--me"><span class="fs-dir__you">You</span><span class="fs-dir__ava" style="background:#b5673a">MR</span><b>Maya Rodriguez</b><span class="fs-dir__spec">Social media</span><span class="fs-dir__chips"><span>Instagram</span><span>TikTok</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#b9577a">AB</span><b>Aisha Bello</b><span class="fs-dir__spec">Graphic design</span><span class="fs-dir__chips"><span>Logos</span><span>Menus</span></span><span class="fs-dir__pk">4 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#4f6b8a">JP</span><b>Jordan Park</b><span class="fs-dir__spec">Bookkeeping</span><span class="fs-dir__chips"><span>QuickBooks</span><span>Pricing</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#2a6170">DS</span><b>Dev Shah</b><span class="fs-dir__spec">Photography</span><span class="fs-dir__chips"><span>Product photos</span><span>Food</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#7a5a9e">NO</span><b>Nina Ortiz</b><span class="fs-dir__spec">Online stores</span><span class="fs-dir__chips"><span>Shopify</span><span>Listings</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#8a6d2f">LM</span><b>Leo Martin</b><span class="fs-dir__spec">Booking and email</span><span class="fs-dir__chips"><span>Calendly</span><span>Newsletters</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#6b4a33">GL</span><b>Grace Liu</b><span class="fs-dir__spec">Data and inventory</span><span class="fs-dir__chips"><span>Airtable</span><span>Reports</span></span><span class="fs-dir__pk">2 packages</span></div>
+                  </div>
+                </div>
                 </div>
                 <div class="fs-laptop__toast">
                   <span class="fs-laptop__toast-icon"><img src="/favicon.svg?v=2" alt="" width="20" height="20"/></span>
@@ -595,24 +606,32 @@
         onScroll();
       })();
 
-      // ── hero laptop: a business messages the student ──
-      // Scales the profile screen to fit the laptop, then loops: a "new
-      // message" notification pops up, the cursor opens Messages, types an
-      // offer and what the student will do, sends it, and "offer accepted"
-      // then "+$ paid" notifications pop up.
+      // ── hero laptop: a student builds their profile ──
+      // Scales the screen to fit the laptop, then loops: the cursor types
+      // what the student does, picks strengths and adds packages while a
+      // preview card fills in, publishes, then the view zooms out from
+      // their card to a grid of students with other specialties.
       (function () {
         var root = document.querySelector('.fs-laptop');
         if (!root) return;
         var screen = root.querySelector('.fs-laptop__screen');
         var ui = root.querySelector('.fs-laptop__ui');
-        var msgs = ui.querySelector('.fs-mk__msgs');
-        var panel = ui.querySelector('.fs-mk__panel');
-        var amount = ui.querySelector('.fs-mk__amount');
-        var pitch = ui.querySelector('.fs-mk__pitch');
-        var submit = ui.querySelector('.fs-mk__submit');
+        var ed = ui.querySelector('.fs-ed');
+        var dir = ui.querySelector('.fs-dir');
+        var me = ui.querySelector('.fs-dir__card--me');
+        var headline = ui.querySelector('.fs-ed__headline');
+        var line = ui.querySelector('.fs-ed__card-line');
+        var picks = Array.prototype.slice.call(ui.querySelectorAll('.fs-ed__chips [data-pick]'));
+        var cardChips = ui.querySelector('.fs-ed__card-chips');
+        var names = ui.querySelectorAll('.fs-ed__pkg-name');
+        var prices = ui.querySelectorAll('.fs-ed__pkg-price');
+        var cardPkgs = ui.querySelectorAll('.fs-ed__card-pkg');
+        var publish = ui.querySelector('.fs-ed__publish');
         var cursor = ui.querySelector('.fs-mk__cursor');
         var toast = root.querySelector('.fs-laptop__toast');
         var toastText = root.querySelector('.fs-laptop__toast-text');
+        var LINE = 'I make Instagram and TikTok content that gets local cafes noticed.';
+        var PKGS = [['Profile refresh', '$90'], ['Monthly posts', '$320/mo']];
 
         function fit() { root.style.setProperty('--k', (screen.clientWidth / 900).toFixed(4)); }
         fit();
@@ -625,7 +644,25 @@
           toggle.setAttribute('aria-label', closed ? 'Open the laptop' : 'Close the laptop');
         });
 
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // zoom from the student's own card: its center is the zoom origin
+        function zoomOrigin() {
+          var x = me.offsetWidth / 2, y = me.offsetHeight / 2, n = me;
+          while (n && n !== dir) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+          dir.style.transformOrigin = x + 'px ' + y + 'px';
+        }
+        function fillAll() {
+          headline.textContent = LINE; line.textContent = LINE;
+          cardChips.innerHTML = '';
+          picks.forEach(function (c) { c.classList.add('is-on'); cardChips.insertAdjacentHTML('beforeend', '<span>' + c.textContent + '</span>'); });
+          PKGS.forEach(function (p, i) { names[i].textContent = p[0]; prices[i].textContent = p[1]; cardPkgs[i].classList.add('is-on'); });
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          fillAll();
+          ed.classList.add('is-out');
+          dir.classList.add('is-in', 'is-zoomed', 'is-static');
+          return;
+        }
 
         var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
         function moveTo(el, dx, dy) {
@@ -634,17 +671,24 @@
           while (n && n !== ui) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
           cursor.style.transform = 'translate(' + (x + dx) + 'px, ' + (y + dy) + 'px)';
         }
-        async function type(el, text, speed) {
+        async function click() {
+          cursor.classList.add('is-click');
+          await wait(180);
+          cursor.classList.remove('is-click');
+        }
+        // types into the form field and the preview card at the same time
+        async function type(el, text, speed, mirror) {
           el.textContent = '';
+          if (mirror) mirror.textContent = '';
           el.classList.add('is-typing');
           for (var i = 0; i < text.length; i++) {
             el.textContent += text[i];
+            if (mirror) mirror.textContent += text[i];
             await wait(speed);
           }
           el.classList.remove('is-typing');
         }
-        // each notification slides in, holds, then slides back out before
-        // the next one comes in
+        // each notification slides in, holds, then slides back out
         async function say(text, hold) {
           toastText.textContent = text;
           toast.classList.remove('is-off');
@@ -655,50 +699,72 @@
           await wait(450);
           toast.classList.remove('is-off');
         }
+        function reset() {
+          headline.textContent = ''; line.textContent = '';
+          picks.forEach(function (c) { c.classList.remove('is-on'); });
+          cardChips.innerHTML = '';
+          for (var i = 0; i < names.length; i++) { names[i].textContent = ''; prices[i].textContent = ''; cardPkgs[i].classList.remove('is-on'); }
+          publish.classList.remove('is-sent');
+          publish.textContent = 'Publish profile';
+        }
         async function loop() {
           for (;;) {
-            amount.textContent = '';
-            pitch.textContent = '';
-            submit.classList.remove('is-sent');
-            submit.textContent = 'Send offer';
-            msgs.classList.remove('is-read');
+            reset();
+            ed.classList.remove('is-out');
+            dir.classList.remove('is-in', 'is-zoomed', 'is-leaving');
+            cursor.classList.remove('is-hidden');
             cursor.style.transform = 'translate(760px, 440px)';
-            await wait(1400);
-            await say('New message · Side Street Coffee', 2000);
-            moveTo(msgs, 30, 8);
-            await wait(900);
-            cursor.classList.add('is-click');
-            await wait(180);
-            cursor.classList.remove('is-click');
-            msgs.classList.add('is-read');
-            panel.classList.add('is-open');
-            await wait(1300);
-            moveTo(amount, 120, 14);
-            await wait(700);
-            await type(amount, '$240', 120);
-            moveTo(pitch, 140, 20);
-            await wait(500);
-            await type(pitch, 'A four-week plan: a profile refresh, eight posts and a posting calendar.', 34);
-            await wait(300);
-            moveTo(submit, 110, 16);
+            await wait(1000);
+            // what you do
+            moveTo(headline, 60, 14);
             await wait(800);
-            cursor.classList.add('is-click');
-            await wait(180);
-            cursor.classList.remove('is-click');
-            submit.classList.add('is-sent');
-            submit.textContent = 'Offer sent ✓';
-            await wait(1100);
-            panel.classList.remove('is-open');
-            cursor.style.transform = 'translate(760px, 440px)';
-            await wait(500);
-            await say('Offer accepted · Side Street Coffee', 2200);
-            await wait(250);
-            await say('Payment released · $216 to you', 2400);
+            await click();
+            await type(headline, LINE, 32, line);
+            await wait(300);
+            // strengths
+            for (var c = 0; c < picks.length; c++) {
+              moveTo(picks[c], picks[c].offsetWidth / 2, 12);
+              await wait(560);
+              await click();
+              picks[c].classList.add('is-on');
+              cardChips.insertAdjacentHTML('beforeend', '<span>' + picks[c].textContent + '</span>');
+              await wait(120);
+            }
+            // packages
+            for (var p = 0; p < PKGS.length; p++) {
+              moveTo(names[p], 50, 14);
+              await wait(650);
+              await click();
+              await type(names[p], PKGS[p][0], 45);
+              moveTo(prices[p], 40, 14);
+              await wait(350);
+              await type(prices[p], PKGS[p][1], 80);
+              cardPkgs[p].classList.add('is-on');
+              await wait(250);
+            }
+            // publish
+            moveTo(publish, 120, 16);
+            await wait(800);
+            await click();
+            publish.classList.add('is-sent');
+            publish.textContent = 'Published ✓';
+            await say('Your profile is live', 1500);
+            // zoom out from your card to all the students
+            cursor.classList.add('is-hidden');
+            zoomOrigin();
+            ed.classList.add('is-out');
+            dir.classList.add('is-in');
+            await wait(80);
+            dir.classList.add('is-zoomed');
+            await wait(2600);
+            await say('New message · Side Street Coffee', 2200);
+            await wait(1400);
+            dir.classList.add('is-leaving');
             await wait(600);
           }
         }
-        // first run once the lid has opened and the profile has appeared
-        setTimeout(loop, 3200);
+        // first run once the lid has opened
+        setTimeout(loop, 3000);
       })();
 
       // ── how you get paid: payout breakdown ──
