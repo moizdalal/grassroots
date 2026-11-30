@@ -1,31 +1,33 @@
 # Messaging
 
-> Grassroots has two distinct messaging surfaces — a quick "ask a question" drawer on a listing, and a full inbox once a bid is accepted. They share the same underlying thread but show up in different places.
+> Most conversations start when a business messages a consultant from their profile. Consultants can also ask a question on a posted project. Every conversation lives in your inbox, from the first message through the finished project.
 
-## The two surfaces
+## Where conversations start
 
-### "Have a question?" Drawer
+### "Send a message" on a profile
 
-Shown to consultants on a listing they haven't bid on (or whose bid hasn't been accepted yet). A slim panel slides up from the bottom of the listing page. First message is **capped at 200 characters** and locks the listing title as context — so the business owner always knows which listing the question is about.
+A business can message any consultant from their profile, before any offer. This is how most work starts: the business explains what it needs, even roughly, the consultant asks a few questions, and then sends offers. See [finding a consultant](./finding-students.md).
+
+### "Have a question?" drawer on a posted project
+
+Shown to consultants on a posted project they haven't sent an offer on (or whose offer hasn't been accepted yet). A slim panel slides up from the bottom of the listing page. First message is **capped at 200 characters** and locks the listing title as context — so the business owner always knows which listing the question is about.
 
 After the first message, the limit lifts to 2000 characters and the conversation flows freely.
 
 ### Inbox
 
-Once a bid is accepted (status `held`+), the conversation moves to the **inbox** on both sides:
+Every conversation shows up in the **inbox** on both sides, and stays there once an offer is accepted:
 
 - Owner: `/dashboard.html#inbox`
 - Consultant: `/dashboard.html#inbox`
 
-The inbox shows every active thread, with the listing title as the subject line and the other party's avatar. Unread counts surface on the side nav.
+The inbox shows every active thread, with the project title (or the other party's name, for conversations started from a profile) as the subject line and the other party's avatar. Unread counts surface on the side nav.
 
 ## Threading
 
-Threads are keyed by `(listing_id, owner_id, consultant_id)`. So:
-
-- One listing + one consultant = one thread
-- The thread persists from "ask a question" all the way through "project complete"
-- If the same consultant bids on a different listing from the same owner, that's a separate thread
+- One business + one consultant = one thread for conversations started from a profile, including any offers sent in it
+- A question on a posted project gets its own thread for that project
+- The thread persists from the first message all the way through "project complete"
 
 ## Read receipts
 
@@ -54,5 +56,5 @@ Email notifications are off by default and configurable per-category in settings
 ## FAQ
 
 - **Why is my first message limited to 200 characters?** It forces a tight, scoped question so the owner can scan quickly. Once you're in conversation, the limit lifts.
-- **Can I message a consultant before they bid?** No. only consultants can initiate the "have a question?" Thread, and only on an active listing.
+- **Can I message a consultant before any offer?** Yes. Click **Send a message** on their profile.
 - **What if someone is abusive?** Report via [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com). We keep message history for moderation; it isn't deleted by the platform automatically.

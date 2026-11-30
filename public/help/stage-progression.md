@@ -1,6 +1,6 @@
 # Stage progression
 
-> Grassroots ranks consultants on a four-stage ladder. Your stage shows on your public profile and affects search ranking on the marketplace. It's driven entirely by **completed projects + average rating**.
+> Grassroots ranks consultants on a four-stage ladder. Your stage shows on your public profile and affects where you show up when businesses search. It's driven entirely by **completed projects + average rating**.
 
 ## The four stages
 
@@ -27,7 +27,7 @@ Sequoia uses **strictly greater than 4.0** — a clean 4.0 isn't enough.
 
 ## What counts as "completed"
 
-A project counts when the owner has submitted their review and the bid is `released`. Canceled or paused projects don't count.
+A project counts when the owner has submitted their review and the payment is `released`. Canceled or paused projects don't count.
 
 ## What counts as "average rating"
 
@@ -38,7 +38,7 @@ If you have zero ratings, your "average" doesn't exist yet — so you sit at see
 ## What changing stages does
 
 - Your public profile shows the new stage immediately
-- Search ranking shifts (higher stage → better placement in marketplace results)
+- Search ranking shifts (higher stage → better placement when businesses search)
 - No automatic feedback to past clients or notifications go out — it's a silent badge
 
 ## Viewing your progress
@@ -54,7 +54,7 @@ The progress bar is **the lowest-bound metric** — whichever requirement you're
 ## What stages don't do (today)
 
 - No automatic price floor changes
-- No badge on bids submitted to listings — the owner sees your stage on your profile, not in the bid card
+- No badge on offers — the owner sees your stage on your profile, not on the offer card
 - No demotion — once you reach a stage, you stay there even if a later review drops your average
 
 We may add maintenance/decay later (so the badge means current trust, not just historical), but it's not in today.

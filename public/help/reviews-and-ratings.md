@@ -42,7 +42,7 @@ Same scale: half stars from 0.5 to 5, plus an optional note up to 280 characters
 | **Respect** | How was the working relationship? |
 | **Would work again** | Would you take another project with this business? |
 
-The business and the student can both read the review on the project page. It does not show on the marketplace card. Clear scope, the trust badge, uses the scope-clarity average once at least two reviews land in a 90-day window.
+The business and the student can both read the review on the project page. It does not show on your search card. Clear scope, the trust badge, uses the scope-clarity average once at least two reviews land in a 90-day window.
 
 ## How a consultant's overall rating is computed
 
@@ -59,10 +59,10 @@ Reviews with **no rating data submitted** (e.g., the project was canceled before
 | Where it shows | Who sees it |
 |---|---|
 | Consultant's public profile | Anyone signed in |
-| Marketplace search ranking | Feeds the underlying score |
+| Search ranking | Feeds the underlying score |
 | Stage progression bar | The consultant only |
 
-Written endorsements display the **owner's display name + the listing title** (truncated). The bid amount isn't shown.
+Written endorsements display the **owner's display name + the project title** (truncated). The offer amount isn't shown.
 
 ## Ratings drive stage progression
 
@@ -78,7 +78,7 @@ If a review contains something inappropriate (harassment, identifying private in
 
 ## FAQ
 
-- **Can I see who left a review?** The owner's display name and the listing title are shown. Their full profile isn't linked from the endorsement.
+- **Can I see who left a review?** The owner's display name and the project title are shown. Their full profile isn't linked from the endorsement.
 - **What counts as a "no rating"?** A project that ended without an owner-submitted review — for example, canceled before kickoff. These don't affect averages.
 - **Does Grassroots show the lowest-rated consultants in search?** They appear, but they rank lower. We don't hide consultants below a threshold; we want owners to see real signal.
 - **Can the consultant respond to a review?** Not currently. We may add a reply feature later if there's demand.

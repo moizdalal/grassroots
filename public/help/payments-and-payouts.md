@@ -24,8 +24,8 @@ Grassroots is not an escrow company or a bank. Held money sits in Grassroots' ow
 
 ## What business owners pay
 
-1. You accept a consultant's offer.
-2. A Stripe payment form opens. You pay the offer price plus a 10% platform fee. Until March 1, 2027, it's a 5% launch rate. The form shows the fee and your total before you pay.
+1. You accept a consultant's offer, or a consultant accepts an offer you sent. If you send the offer, you add your card when you send it, and it's only charged if they accept.
+2. A Stripe payment form opens when you accept. You pay the offer price plus a 10% platform fee. Until March 1, 2027, it's a 5% launch rate. The form shows the fee and your total before you pay.
 3. Grassroots holds the payment while the work happens.
 4. The consultant marks the work delivered.
 5. You mark the work complete and submit your review. That releases the payment. If you do nothing for 14 days after delivery, it releases automatically.
@@ -49,7 +49,7 @@ Retainers stop billing after the number of periods in the offer. You can change 
 
 ## What consultants receive
 
-1. You finish Stripe payout setup before you can submit offers. See [Stripe onboarding](./stripe-onboarding.md).
+1. You finish Stripe payout setup before you can send or accept offers. See [Stripe onboarding](./stripe-onboarding.md).
 2. When the business pays, the money is held by Grassroots. It isn't in your Stripe balance yet.
 3. When the work is done, mark it delivered on the project page. The business has 14 days to review. Retainer periods don't need marking: the 14 days start when the period ends.
 4. When it's released, Grassroots transfers your payout to your connected account.
@@ -70,11 +70,11 @@ We'll give at least 30 days' notice before raising a fee.
 
 ## Payment states
 
-Every bid carries a `payment_status`:
+Every offer carries a `payment_status`:
 
 | State | Meaning |
 |---|---|
-| `unpaid` | Offer submitted, not accepted yet |
+| `unpaid` | Offer sent, not accepted yet |
 | `authorizing` | Business is in the payment form |
 | `held` | Card charged, Grassroots is holding the payment |
 | `released` | Transferred to the consultant. Final. |
@@ -86,7 +86,7 @@ Every bid carries a `payment_status`:
 This is the same policy as [section 7 of the terms](/terms.html#refunds). If anything here differs, the terms win.
 
 1. **Within 24 hours (one-time jobs):** cancel from the project page for a full refund. This only works while the payment is still held.
-2. **After 24 hours, before release:** report a problem from the project page during your 14-day review, or email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the bid ID. This is also the only route for proposal fees, service fees, and retainer periods. The payment locks while we review. We then decide one of three things:
+2. **After 24 hours, before release:** report a problem from the project page during your 14-day review, or email [moiz@grassroots-marketplace.com](mailto:moiz@grassroots-marketplace.com) with the link to the project. This is also the only route for proposal fees, service fees, and retainer periods. The payment locks while we review. We then decide one of three things:
    - **The work meets scope:** it's released to the consultant.
    - **It falls short but can be fixed:** the consultant has 5 days to redo it once, or give the money back. A give-back refunds you minus card-processing fees. No answer in 5 days counts as a give-back.
    - **Scope was breached:** you get a full refund. The consultant gets nothing.
@@ -106,7 +106,7 @@ Grassroots, through Stripe, issues tax forms to consultants when the law require
 
 ## FAQ
 
-- **Can I pay in installments?** Use a phased listing or a retainer. A one-time job is charged in full at acceptance.
+- **Can I pay in installments?** Use a phased offer or a monthly package (a retainer). A one-time job is charged in full at acceptance.
 - **What cards work?** Anything Stripe accepts: visa, mastercard, amex, discover, plus apple pay and Google pay on supported devices.
 - **Does Grassroots take a cut?** Yes. Businesses pay a 10% platform fee on top of the offer, with a ~~10%~~ 5% launch rate until March 1, 2027. Consultants pay a flat 10%, taken from the payout.
 - **Is there a minimum?** Yes. Paid offers are at least $10.
