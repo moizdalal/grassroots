@@ -187,14 +187,22 @@ Earned badges for businesses, rendered by `business-badges.js` from the `get_bus
 | Quick approver | median delivered → released under 3 days, 2+ engagements | yes, rolling 90 days |
 | No disputes | 3+ released payments, and no payment was ever reported as a problem or refunded, in part or in full. Card disputes at the bank aren't stored yet, so they don't count. | only if a payment is reported or refunded |
 
-- Each badge has its own color, set by a `.gr-biz-badge--<icon>` modifier from the `--fo-badge-*` tokens in `field-office.css`: Active client light sage green, Repeat client saddle brown, Quick approver deep forest green, No disputes cream-white with a green glyph. Light theme deepens the sage and brown. Glyphs (`--fo-badge-*-on`) keep 3:1+ on their disc. The glyph still tells them apart for color-blind readers.
-- Discs get a faint top-left sheen and inner highlight, no colored glow. Detail pills take a 16% tint and 50% edge of the badge color; label text stays `--fo-text`. No orange: the brown is the only warm badge color.
-- Marketplace card (`.gr-biz-badges`): every earned icon (four at most), right after the business name. Never collapse to `+N`. A business that has never released a payment shows a muted `New` chip.
-- Listing detail (`.gr-biz-badge-block`): a facts line ("3 students paid · approves in ~2 days") and one `.gr-biz-badge-pill` per badge, icon + two-word label, with the full meaning in `title`.
+- Each badge is a flower, drawn in `business-badges.js` and painted by the `--fo-badge-*` tokens in `field-office.css`: Active client is a **sunflower** (gold), Repeat client a **rose** (red), Quick approver a **tulip** (pink) and No disputes **lavender** (purple). They share a leaf green and a seed brown. Light theme deepens every color. Rose red is the one sanctioned red outside `--fo-accent-warm` / `--fo-plan`. Flower shapes differ, so they still read apart without color.
+- The flower sits on a round disc tinted 16% with its petal color and a 38% ring. No glow. On hover the disc lifts slightly and the tint deepens.
+- Icons only, everywhere. The name and meaning live in `.gr-biz-tip`, a small popover (`wireBadgeTips()`). A mouse opens it on hover and closes it on leave. A tap or click pins it open, and another tap, a tap elsewhere, scrolling or Esc closes it. Keyboard focus on a listing-page badge opens it too. A tap never follows the card link.
+- Marketplace card (`.gr-biz-badges`): every earned flower (four at most, 25px), right after the business name. Never collapse to `+N`. A business that has never released a payment shows a muted `New` chip.
+- Listing detail (`.gr-biz-badge-block`): a facts line ("3 students paid · approves in ~2 days"), then one 34px `.gr-biz-badge-btn` per badge. Each is a real button with the badge name and meaning in `aria-label`.
 - On a card, the icons drop under the business name when both don't fit on one line. The name never gets squeezed.
-- Tapping an icon, `New` or a detail pill opens `.gr-biz-tip`, a small popover with the badge name and what it means (`wireBadgeTips()` in `business-badges.js`). This is the only way to read a badge on a phone, since phones have no hover. The tap never follows the card link. Another tap, scrolling or Esc closes it.
 - If the RPC fails, render nothing. Never fall back to `New`.
 - `?fakebadges=1` swaps in fixture data for previews.
+
+### `.inbox__thread-waiting` — reply-time tag
+
+Consultants only (`waitingTag()` in `inbox.js`). It shows on a conversation where the business wrote last. At 12 hours it reads "Reply soon · 14h" in a muted outline. At 24 hours it turns `--fo-accent-warm` and reads "Waiting on you · 30h", matching the training's one-day reply rule. Separately, the reply-nudge job (`/api/cron/reply-nudges`, 9am ET) sends each consultant at most one email a day. It lists every business message that passed 20 hours unanswered since the last run, and each message is only ever listed once. There's no in-app notification, because most people use Grassroots in a browser and see email first.
+
+### `.adm-pb` — report playbook (admin)
+
+`report-playbook.js` holds the playbook: each report reason has a priority, a response deadline, a goal, steps, a sentence on the usual outcomes and a fill-in note. It's written in the same voice as the training lessons: full, plain sentences, no fragments. An open report's drawer shows its playbook above Decide, and "Start the note from a template" fills an empty note. The Playbook button in the Reports header shows the whole guide. Priority chips: urgent uses `--fo-accent-warm`, high uses `--fo-accent-soft`, normal uses `--fo-surface-2`. Open reports sort urgent first, then oldest first.
 
 ### `.tr-panel--slides` — training slideshow
 

@@ -11,6 +11,7 @@
 import { getSupabaseClient } from "/supabase-loader.js";
 import { showSuccess, showError } from "/toast.js";
 import { REPORT_REASONS } from "/report-modal.js";
+import { PLAYBOOK, PLAYBOOK_RULES, PRIORITY, playbookFor, priorityOf } from "./report-playbook.js";
 
 const REASON = Object.fromEntries(REPORT_REASONS);
 const TYPE = { profile: "Profile", listing: "Listing", message: "Message" };
@@ -70,6 +71,10 @@ function renderTable() {
   const tbody = document.getElementById("adm-rep-tbody");
   const test = FILTERS.find(([key]) => key === filter)[2];
   const rows = reports.filter(test);
+  // Open work comes most urgent first, then oldest first.
+  if (filter === "open" || filter === "repeat") {
+    rows.sort((a, b) => priorityOf(a.reason).rank - priorityOf(b.reason).rank || new Date(a.created_at) - new Date(b.created_at));
+  }
   document.getElementById("adm-rep-count").textContent = `${rows.length} of ${reports.length}`;
   if (!rows.length) {
     tbody.innerHTML = `<tr><td colspan="6" class="adm-cell-sub">Nothing here right now.</td></tr>`;
@@ -81,7 +86,7 @@ function renderTable() {
     return `
       <tr data-rep-id="${esc(r.id)}" tabindex="0">
         <td class="adm-cell-listing"><div class="adm-cell-name">${TYPE[r.target_type]}</div><div class="adm-cell-sub">${summaryLine(r)}</div></td>
-        <td>${esc(REASON[r.reason] || r.reason)}</td>
+        <td>${esc(REASON[r.reason] || r.reason)}${r.status === "open" ? priorityTag(r.reason) : ""}</td>
         <td>${esc(r.reported_user?.name || "—")}${count > 1 ? `<div class="adm-cell-sub${count >= 3 ? " adm-cell--warn" : ""}">${count} reports</div>` : ""}</td>
         <td>${esc(r.reporter?.name || "Deleted account")}</td>
         <td>${when(r.created_at)}</td>
@@ -93,6 +98,43 @@ function renderTable() {
     tr.addEventListener("click", open);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
   });
+}
+
+function priorityTag(reason) {
+  const p = priorityOf(reason);
+  return `<div class="adm-cell-sub"><span class="adm-pb-pri adm-pb-pri--${playbookFor(reason).priority}">${esc(p.label)}</span> ${esc(p.within)}</div>`;
+}
+
+// The playbook for one reason: priority, goal, steps and outcomes.
+function playbookHtml(reason, { count = 0, withNoteButton = false } = {}) {
+  const pb = playbookFor(reason);
+  const p = PRIORITY[pb.priority];
+  return `
+    <div class="adm-pb">
+      <p class="adm-pb__meta"><span class="adm-pb-pri adm-pb-pri--${pb.priority}">${esc(p.label)}</span> Respond ${esc(p.within.toLowerCase())}</p>
+      <p class="adm-pb__goal">${esc(pb.goal)}</p>
+      ${count >= 3 ? `<p class="adm-pb__warn">This person has ${count} reports against them, so read all of them together before you decide.</p>` : ""}
+      <ol class="adm-pb__steps">${pb.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      <p class="adm-pb__outcomes">${esc(pb.outcomes)}</p>
+      ${withNoteButton ? `<button type="button" class="gr-btn gr-btn--ghost gr-btn--sm" data-rep-template>Start the note from a template</button>` : ""}
+    </div>`;
+}
+
+// The whole guide, behind the Playbook button in the tab header.
+function openPlaybook() {
+  const drawer = document.getElementById("adm-drawer");
+  const body = document.getElementById("adm-drawer-body");
+  document.getElementById("adm-drawer-title").textContent = "Report playbook";
+  const order = Object.keys(PLAYBOOK).sort((a, b) => priorityOf(a).rank - priorityOf(b).rank);
+  body.innerHTML = `
+    <h3 class="adm-section-h">Every report</h3>
+    <ul class="adm-pb__rules">${PLAYBOOK_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+    ${order.map((key) => `
+      <h3 class="adm-section-h">${esc(REASON[key] || key)}</h3>
+      ${playbookHtml(key)}`).join("")}
+  `;
+  drawer.classList.add("is-open");
+  drawer.setAttribute("aria-hidden", "false");
 }
 
 function kv(rows) {
@@ -133,6 +175,7 @@ function openReport(id) {
       ["Sent", when(r.created_at)],
       ["Their words", r.details ? `<span class="adm-pay-quote">“${esc(r.details)}”</span>` : "No details given."],
     ])}
+    ${r.status === "open" ? `<h3 class="adm-section-h">Playbook</h3>${playbookHtml(r.reason, { count, withNoteButton: true })}` : ""}
     <h3 class="adm-section-h">Decide</h3>
     ${r.status === "open" ? "" : kv([
       ["Decided", when(r.reviewed_at)],
@@ -146,6 +189,11 @@ function openReport(id) {
       ` : `<button type="button" class="gr-btn gr-btn--ghost gr-btn--sm" data-rep-decide="open">Reopen</button>`}
     </div>
   `;
+  body.querySelector("[data-rep-template]")?.addEventListener("click", () => {
+    const note = body.querySelector("#adm-rep-note");
+    if (!note.value.trim()) note.value = playbookFor(r.reason).note;
+    note.focus();
+  });
   body.querySelectorAll("[data-rep-decide]").forEach((b) => b.addEventListener("click", async () => {
     const status = b.dataset.repDecide;
     const note = body.querySelector("#adm-rep-note").value.trim();
@@ -174,6 +222,7 @@ function openReport(id) {
 
 export async function renderReports(force = false) {
   const status = document.getElementById("adm-rep-status");
+  wirePlaybookButton();
   if (loading && !force) return loading;
   status.hidden = false;
   status.className = "adm-gate";
@@ -193,8 +242,16 @@ export async function renderReports(force = false) {
   return loading;
 }
 
+function wirePlaybookButton() {
+  const btn = document.getElementById("adm-rep-playbook");
+  if (!btn || btn.dataset.wired) return;
+  btn.dataset.wired = "1";
+  btn.addEventListener("click", openPlaybook);
+}
+
 // The preview page feeds fixtures through this instead of the API.
 export function renderReportsFrom(list) {
+  wirePlaybookButton();
   reports = list;
   document.getElementById("adm-rep-status").hidden = true;
   renderFilters();

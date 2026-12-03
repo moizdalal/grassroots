@@ -217,6 +217,22 @@ function totalUnread() {
   return n;
 }
 
+/* Consultants only: a tag on conversations where the business wrote
+   last and is still waiting. It appears at 12 hours ("Reply soon") and
+   turns warm at 24 ("Waiting on you"), matching the training's one-day
+   reply rule. Separately, a once-a-day email lists the messages that
+   passed 20 hours unanswered. */
+function waitingTag(t) {
+  if (state.myProfile?.role !== "consultant") return "";
+  if (!t.messages.length || t.lastFromMe || t.otherProfile?.role !== "business_owner") return "";
+  const hours = (Date.now() - new Date(t.lastAt).getTime()) / 3600000;
+  if (hours < 12) return "";
+  const age = hours < 48 ? `${Math.floor(hours)}h` : `${Math.floor(hours / 24)}d`;
+  return hours >= 24
+    ? `<span class="inbox__thread-waiting is-late">Waiting on you · ${age}</span>`
+    : `<span class="inbox__thread-waiting">Reply soon · ${age}</span>`;
+}
+
 function renderThreads() {
   const root = $("inbox-threads");
   const empty = $("inbox-list-empty");
@@ -258,6 +274,7 @@ function renderThreads() {
                 </span>
                 <span class="inbox__thread-listing">re: ${escape(listingTitle(t))}</span>
                 <span class="inbox__thread-preview">${escape(preview)}</span>
+                ${waitingTag(t)}
               </span>
               ${t.unread ? `<span class="inbox__thread-unread" aria-label="${t.unread} unread">${t.unread}</span>` : ""}
             </button>

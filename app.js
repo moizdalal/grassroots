@@ -89,6 +89,7 @@ const REGION_BLOCK_ALLOW_PATHS = new Set([
   "/webhooks/stripe",
   "/api/webhooks/stripe",
   "/api/cron/auto-release",
+  "/api/cron/reply-nudges",
   "/api/csp-report",
   "/region-unavailable.html",
   "/region-unavailable",
@@ -5086,6 +5087,101 @@ app.get("/api/cron/auto-release", async (req, res) => {
   } catch (err) {
     console.error("[auto-release] run failed:", err);
     return res.status(500).json({ error: "Auto-release run failed" });
+  }
+});
+
+/* ── reply-time nudge ────────────────────────────────────────────
+   Once a day, email each consultant a single reminder that lists the
+   business messages they haven't answered. No in-app notification: most
+   people read Grassroots in a browser, so email is what they'll see.
+
+   A message counts once, on the first daily run after it passes
+   REPLY_NUDGE_AFTER_H hours unanswered. The cron runs every 24 hours, so
+   the window is [REPLY_NUDGE_AFTER_H, REPLY_NUDGE_AFTER_H + 24) hours old.
+   That needs no extra table, and nobody gets the same message twice.
+   The send key (consultant + date) stops a retried run from sending a
+   second email the same day. */
+const REPLY_NUDGE_AFTER_H = 20;
+const REPLY_NUDGE_WINDOW_H = 24;
+
+function waitedLabel(ms) {
+  const h = Math.floor(ms / 3600000);
+  if (h < 48) return `${h} hours`;
+  return `${Math.floor(h / 24)} days`;
+}
+
+async function runReplyNudges(now = Date.now()) {
+  const newest = now - REPLY_NUDGE_AFTER_H * 3600000;
+  const oldest = newest - REPLY_NUDGE_WINDOW_H * 3600000;
+  // Everything since the window opened, so a reply sent after the waiting
+  // message is still seen.
+  const { data: messages, error } = await supabase
+    .from("messages")
+    .select("id, listing_id, sender_id, recipient_id, created_at")
+    .gte("created_at", new Date(oldest).toISOString())
+    .order("created_at", { ascending: true })
+    .limit(10000);
+  if (error) throw error;
+
+  // Latest message per conversation (listing + the two people).
+  const latest = new Map();
+  for (const m of messages || []) {
+    if (!m.listing_id || !m.sender_id || !m.recipient_id) continue;
+    const pair = [m.sender_id, m.recipient_id].sort().join(":");
+    latest.set(`${m.listing_id}:${pair}`, m);
+  }
+  const waiting = [...latest.values()].filter((m) => new Date(m.created_at).getTime() < newest);
+  const summary = { conversations: latest.size, waiting: waiting.length, emailed: 0 };
+  if (!waiting.length) return summary;
+
+  // Only business → consultant messages count.
+  const userIds = [...new Set(waiting.flatMap((m) => [m.sender_id, m.recipient_id]))];
+  const listingIds = [...new Set(waiting.map((m) => m.listing_id))];
+  const [{ data: profiles }, { data: listings }, { data: businesses }] = await Promise.all([
+    supabase.from("profiles").select("id, role, full_name").in("id", userIds),
+    supabase.from("listings").select("id, title").in("id", listingIds),
+    supabase.from("business_profiles").select("user_id, business_name").in("user_id", userIds),
+  ]);
+  const profileById = new Map((profiles || []).map((p) => [p.id, p]));
+  const titleById = new Map((listings || []).map((l) => [l.id, l.title]));
+  const bizNameById = new Map((businesses || []).map((b) => [b.user_id, b.business_name]));
+
+  const byConsultant = new Map();
+  for (const m of waiting) {
+    const sender = profileById.get(m.sender_id);
+    const recipient = profileById.get(m.recipient_id);
+    if (sender?.role !== "business_owner" || recipient?.role !== "consultant") continue;
+    if (!byConsultant.has(m.recipient_id)) byConsultant.set(m.recipient_id, []);
+    byConsultant.get(m.recipient_id).push({
+      businessName: bizNameById.get(m.sender_id) || sender.full_name || "A business",
+      title: titleById.get(m.listing_id) || "your project",
+      waitedLabel: waitedLabel(now - new Date(m.created_at).getTime()),
+      link: `/inbox.html#thread=${m.listing_id}:${m.sender_id}`,
+    });
+  }
+
+  const day = new Date(now).toISOString().slice(0, 10);
+  for (const [consultantId, items] of byConsultant) {
+    // One waiting message shows its listing title above the heading.
+    await emailUser(consultantId, "reply_nudge", { waiting: items, title: items.length === 1 ? items[0].title : undefined }, { key: `${consultantId}:${day}` });
+    summary.emailed += 1;
+  }
+  return summary;
+}
+
+// Vercel Cron calls this daily with `Authorization: Bearer $CRON_SECRET`.
+app.get("/api/cron/reply-nudges", async (req, res) => {
+  const secret = envTrim("CRON_SECRET");
+  if (!secret) return res.status(503).json({ error: "CRON_SECRET not configured" });
+  if (req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: "unauthorized" });
+  if (!supabase) return res.status(503).json({ error: "Database not configured" });
+  try {
+    const summary = await runReplyNudges();
+    console.log("[reply-nudges]", JSON.stringify(summary));
+    return res.json({ ok: true, ...summary });
+  } catch (err) {
+    console.error("[reply-nudges] run failed:", err);
+    return res.status(500).json({ error: "Reply nudge run failed" });
   }
 });
 
