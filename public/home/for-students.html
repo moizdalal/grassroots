@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="/grassroots.css?v=3" />
     <link rel="stylesheet" href="/field-office.css?v=4" />
     <link rel="stylesheet" href="/home/nav.css?v=7" />
-    <link rel="stylesheet" href="/home/for-students.css?v=62" />
+    <link rel="stylesheet" href="/home/for-students.css?v=68" />
     <script src="/theme.js?v=2"></script>
     <script src="/cookie-banner.js" defer></script>
     <script src="/home/theme-default.js?v=2"></script>
@@ -106,8 +106,8 @@
             </button>
           </li>
           <li>
-            <a class="ld-nav__cta" href="/register.html?role=owner">
-              <span>Post a project</span>
+            <a class="ld-nav__cta" href="/student-profile-sketch.html">
+              <span>Find students</span>
               <span class="ld-nav__cta-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -144,15 +144,15 @@
             </div>
 
             <p class="fs-hero__sub fs-reveal">
-              Set your own price on projects like logos, menus, websites, and social posts, then do the work and get paid once the business approves it.
+              Build a profile with your strengths and packages, and local businesses will find you when they need help. You set your prices and get paid once the business approves the work.
             </p>
           </div>
 
-          <!-- a laptop showing the student marketplace (same layout as
-               /marketplace.html, with sample listings). A cursor opens a listing,
-               types an offer and submits it; then "accepted" and "paid"
-               notifications pop up, and it loops (script below). It opens by
-               itself, then clicking anywhere on it closes and reopens the lid. -->
+          <!-- a laptop where a student builds their profile (what they do,
+               strengths, packages) while a preview card fills in, publishes it,
+               then the view zooms out to a grid of students with other
+               specialties, and it loops (script below). It opens by itself, then
+               clicking anywhere on it closes and reopens the lid. -->
           <div class="fs-laptop fs-reveal">
             <button type="button" class="fs-laptop__toggle" aria-label="Close the laptop">
               <span class="fs-laptop__hint" aria-hidden="true">Click to open</span>
@@ -161,131 +161,61 @@
               <div class="fs-laptop__ui">
                 <div class="fs-mk__nav">
                   <span class="fs-mk__brand"><span class="fs-mk__brand-mark"><svg viewBox="0 0 163 275" fill="currentColor" aria-hidden="true"><path transform="translate(72, 130)" d="M19 10.15C19 4.54431 14.7467 0 9.5 0C4.25329 0 0 4.54431 0 10.15C7.91804 91.2467 8.44249 120.691 0 134.85C0 140.456 4.25329 145 9.5 145C14.7467 145 19 140.456 19 134.85C16.2169 71.2734 12.3479 23.288 19 10.15Z"/><path transform="translate(0, 65)" d="M84 87C21 71.5333 -6.5625 42.5333 1.3125 0C56.4375 3.86667 84 32.8667 84 87Z"/><path transform="translate(82, 0)" d="M0 147C48.6 116.053 75.6 67.0526 81 0C27 5.1579 0 54.1579 0 147Z"/></svg></span>grassroots</span>
-                  <span class="fs-mk__links"><b>Marketplace</b><span>My offers</span><span>Inbox</span></span>
-                  <span class="fs-mk__me">JP</span>
+                  <span class="fs-mk__links"><b>My profile</b><span class="fs-mk__msgs">Messages<i class="fs-mk__badge"></i></span><span>My projects</span></span>
+                  <span class="fs-mk__me">MR</span>
                 </div>
-                <div class="fs-mk__page">
+                <div class="fs-stage">
+                <!-- 1. the student builds their profile, with a live preview -->
+                <div class="fs-ed">
                   <div class="fs-mk__head">
-                    <b>Opportunities <em>live now</em></b>
-                    <span>Small businesses post real work. Students bid, deliver, and build their resumes.</span>
+                    <b>Build your profile</b>
+                    <span>Tell businesses what you're great at, and they'll find you when they need it.</span>
                   </div>
-                  <div class="fs-mk__filters">
-                    <span class="fs-mk__search">Search by title, business, or keyword…</span>
-                    <span>All categories ▾</span>
-                    <span>Newest first ▾</span>
-                    <span>$ min – max</span>
-                  </div>
-                  <!-- same markup and styles as the real marketplace card
-                       (renderCard in marketplace.js; v2 styles in field-office.css,
-                       scoped by #fs-mk-grid) -->
-                  <div class="fs-mk__grid" id="fs-mk-grid">
-                    <div class="gr-listing-card fs-mk__card" style="--i: 0">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted 2h ago</span></div>
-                      <h3 class="gr-listing-title">Menu redesign + window decals</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">Side Street Coffee</p></div>
-                          <p class="gr-listing-budget">$240</p>
-                          <p class="gr-listing-contract">One time</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Design</span><span class="gr-listing-tag">Print</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
+                  <div class="fs-ed__grid">
+                    <div class="fs-ed__form">
+                      <label>What you do</label>
+                      <span class="fs-mk__input fs-ed__headline"></span>
+                      <label>Strengths</label>
+                      <span class="fs-ed__chips"><span data-pick>Instagram</span><span data-pick>Content creation</span><span>Websites</span><span data-pick>TikTok</span><span>Logos</span><span data-pick>Captions</span><span>Bookkeeping</span><span>Photos</span></span>
+                      <label>Packages</label>
+                      <span class="fs-ed__pkg"><span class="fs-mk__input fs-ed__pkg-name"></span><span class="fs-mk__input fs-ed__pkg-price"></span></span>
+                      <span class="fs-ed__pkg"><span class="fs-mk__input fs-ed__pkg-name"></span><span class="fs-mk__input fs-ed__pkg-price"></span></span>
+                      <span class="fs-mk__submit fs-ed__publish">Publish profile</span>
                     </div>
-                    <div class="gr-listing-card fs-mk__card" style="--i: 1">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted today</span></div>
-                      <h3 class="gr-listing-title">Shopify cleanup + product photos</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5l4-6.5h5l3 6.5M10 9l2.5 6.5H6M14 6.5h2.5"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">North End Bikes</p></div>
-                          <p class="gr-listing-budget">$450</p>
-                          <p class="gr-listing-contract">Phased</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Shopify</span><span class="gr-listing-tag">Photo</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
-                    </div>
-                    <div class="gr-listing-card fs-mk__card" style="--i: 2">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted today</span></div>
-                      <h3 class="gr-listing-title">Weekly social posts retainer</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 12c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 12c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 16.5c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 16.5c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 8c-1.2-1-1.2-3 0-4.5 1.2 1.5 1.2 3.5 0 4.5z"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">Rooster &amp; Rye</p></div>
-                          <p class="gr-listing-budget">$320/mo</p>
-                          <p class="gr-listing-contract">Retainer</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Social</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
-                    </div>
-                    <div class="gr-listing-card fs-mk__card" style="--i: 3">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted 2d ago</span></div>
-                      <h3 class="gr-listing-title">Brand refresh + new logo</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.5-2.6.1-4.6 0-4.6s1.5 2 0 4.6zM14.1 9.3c2.4-1.7 4.5-.4 4.5-.4s-1.6 2.4-4.5 1.6zM13.4 12c1.9 2.3.7 4.5.7 4.5s-2.3-1.1-1.9-4M10.6 12c-1.9 2.3-.7 4.5-.7 4.5s2.3-1.1 1.9-4M9.9 9.3C7.5 7.6 5.4 8.9 5.4 8.9s1.6 2.4 4.5 1.6z"/><path d="M12 12.2V21"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">Marigold Florals</p></div>
-                          <p class="gr-listing-budget">$600</p>
-                          <p class="gr-listing-contract">Phased</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Brand</span><span class="gr-listing-tag">Logo</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
-                    </div>
-                    <div class="gr-listing-card fs-mk__card" style="--i: 4">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted yesterday</span></div>
-                      <h3 class="gr-listing-title">Market research for new location</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.8 4.8L11 18.6a2.1 2.1 0 1 1-3-3l8.3-8.3"/><path d="M14.5 5.5l2.3-2.3M19.3 10.3l1.9-1.9"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">Split / Fix Shop</p></div>
-                          <p class="gr-listing-budget">$520</p>
-                          <p class="gr-listing-contract">One time</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Research</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
-                    </div>
-                    <div class="gr-listing-card fs-mk__card" style="--i: 5">
-                      <div class="gr-listing-card-eyebrow"><span class="gr-listing-recency">Posted 3d ago</span></div>
-                      <h3 class="gr-listing-title">Site copy + photo direction</h3>
-                      <div class="gr-listing-card-head">
-                        <div class="gr-listing-logo-wrap"><div class="gr-listing-logo-placeholder fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 19.5h6M9 4c-.7 1 .7 2 0 3.5M12.5 4c-.7 1 .7 2 0 3.5M16 4c-.7 1 .7 2 0 3.5"/></svg></div></div>
-                        <div class="gr-listing-card-meta">
-                          <div class="gr-listing-biz-row"><p class="gr-listing-biz-name">Alma Kitchen</p></div>
-                          <p class="gr-listing-budget">$380</p>
-                          <p class="gr-listing-contract">One time</p>
-                        </div>
-                      </div>
-                      <div class="gr-listing-foot">
-                        <div class="gr-listing-tags"><span class="gr-listing-tag">Copy</span><span class="gr-listing-tag">Photo</span></div>
-                        <span class="gr-listing-cta-link">View →</span>
-                      </div>
+                    <div class="fs-ed__card">
+                      <span class="fs-dir__ava" style="background:#b5673a">MR</span>
+                      <b class="fs-ed__name">Maya Rodriguez</b>
+                      <span class="fs-dir__spec">Marketing · State College</span>
+                      <p class="fs-ed__card-line"></p>
+                      <span class="fs-ed__card-chips"></span>
+                      <span class="fs-ed__card-pkg"><span>Profile refresh</span><b>$90</b></span>
+                      <span class="fs-ed__card-pkg"><span>Monthly posts</span><b>$320/mo</b></span>
                     </div>
                   </div>
                 </div>
-                <div class="fs-mk__panel">
-                  <span class="fs-mk__panel-biz"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span>Side Street Coffee</span>
-                  <b class="fs-mk__panel-title">Menu redesign + window decals</b>
-                  <span class="fs-mk__panel-budget">Budget $240 · one time</span>
-                  <label>Offer amount</label>
-                  <span class="fs-mk__input fs-mk__amount"></span>
-                  <label>Your pitch</label>
-                  <span class="fs-mk__input fs-mk__input--tall fs-mk__pitch"></span>
-                  <span class="fs-mk__submit">Submit offer</span>
+                <!-- 2. zoom out: their card among other students with other specialties,
+                     then businesses reach out to them -->
+                <div class="fs-dir">
+                  <div class="fs-mk__head">
+                    <b>Students near you</b>
+                    <span>Businesses search by what they need, and the students who fit show up first.</span>
+                  </div>
+                  <div class="fs-dir__grid">
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#3b6b4f">CT</span><b>Chris Thompson</b><span class="fs-dir__spec">Websites</span><span class="fs-dir__chips"><span>Squarespace</span><span>Wix</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card fs-dir__card--me"><span class="fs-dir__you">You</span><span class="fs-dir__ava" style="background:#b5673a">MR</span><b>Maya Rodriguez</b><span class="fs-dir__spec">Social media</span><span class="fs-dir__chips"><span>Instagram</span><span>TikTok</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#b9577a">AB</span><b>Aisha Bello</b><span class="fs-dir__spec">Graphic design</span><span class="fs-dir__chips"><span>Logos</span><span>Menus</span></span><span class="fs-dir__pk">4 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#4f6b8a">JP</span><b>Jordan Park</b><span class="fs-dir__spec">Bookkeeping</span><span class="fs-dir__chips"><span>QuickBooks</span><span>Pricing</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#2a6170">DS</span><b>Dev Shah</b><span class="fs-dir__spec">Photography</span><span class="fs-dir__chips"><span>Product photos</span><span>Food</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#7a5a9e">NO</span><b>Nina Ortiz</b><span class="fs-dir__spec">Online stores</span><span class="fs-dir__chips"><span>Shopify</span><span>Listings</span></span><span class="fs-dir__pk">3 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#8a6d2f">LM</span><b>Leo Martin</b><span class="fs-dir__spec">Booking and email</span><span class="fs-dir__chips"><span>Calendly</span><span>Newsletters</span></span><span class="fs-dir__pk">2 packages</span></div>
+                      <div class="fs-dir__card"><span class="fs-dir__ava" style="background:#6b4a33">GL</span><b>Grace Liu</b><span class="fs-dir__spec">Data and inventory</span><span class="fs-dir__chips"><span>Airtable</span><span>Reports</span></span><span class="fs-dir__pk">2 packages</span></div>
+                  </div>
+                  <div class="fs-reach">
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8.6 1.4 0 2.3M12 3.5c-.6.8.6 1.4 0 2.3"/></svg></span><span><b>Side Street Coffee</b>Our Instagram is pretty quiet. We'd love your Profile refresh.<span class="fs-reach__offer"><span>Profile refresh</span><b>$90</b></span><span class="fs-reach__btns"><span class="fs-reach__accept">Accept</span><span class="fs-reach__reply">Reply</span></span></span></div>
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c-1.5-2.6.1-4.6 0-4.6s1.5 2 0 4.6zM14.1 9.3c2.4-1.7 4.5-.4 4.5-.4s-1.6 2.4-4.5 1.6zM9.9 9.3C7.5 7.6 5.4 8.9 5.4 8.9s1.6 2.4 4.5 1.6z"/><path d="M12 12.2V21"/></svg></span><span><b>Bloom Bakery</b>Do you make TikToks for bakeries?</span></div>
+                    <div class="fs-reach__msg"><span class="fs-mk__logo fs-mk__mark fs-mk__mark--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 12c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 12c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 16.5c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 16.5c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4z"/></svg></span><span><b>Rooster &amp; Rye</b>We'd love monthly posts. Are you free this spring?</span></div>
+                  </div>
+                </div>
                 </div>
                 <div class="fs-laptop__toast">
                   <span class="fs-laptop__toast-icon"><img src="/favicon.svg?v=2" alt="" width="20" height="20"/></span>
@@ -312,7 +242,7 @@
           <li class="fs-why__card">
             <span class="fs-why__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M14.6 9.4c-.5-1-1.5-1.5-2.6-1.5-1.5 0-2.7.8-2.7 2 0 2.9 5.6 1.4 5.6 4.2 0 1.2-1.2 2-2.9 2-1.2 0-2.3-.6-2.8-1.6M12 6.2v11.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <h3 class="fs-why__title">Get paid for real work</h3>
-            <p class="fs-why__body">You set the price on every project, and real businesses pay you for the work you do for them.</p>
+            <p class="fs-why__body">You set your own prices with packages, and real businesses pay you for the work you do for them.</p>
           </li>
           <li class="fs-why__card">
             <span class="fs-why__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4.5 4.5v12a.5.5 0 0 1-.5.5H7a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.8V8h4.2M9.5 12.5h5M9.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -343,12 +273,12 @@
               <p class="fs-step__body">You apply with your .edu email, your major and a past project you're proud of.</p>
             </li>
             <li class="fs-step">
-              <h3 class="fs-step__title">Build your bio</h3>
-              <p class="fs-step__body">You add your school, your skills, and what you want to work on so owners can get to know you.</p>
+              <h3 class="fs-step__title">Build your profile</h3>
+              <p class="fs-step__body">You add your strengths, a few packages with your prices, and past work you're proud of.</p>
             </li>
             <li class="fs-step">
-              <h3 class="fs-step__title">Bid your price</h3>
-              <p class="fs-step__body">You pick a local listing, send a short pitch, and name your price.</p>
+              <h3 class="fs-step__title">Get found</h3>
+              <p class="fs-step__body">Businesses search for what they need and message you. You help them figure out the work and send offers, and you can also send offers on projects businesses post.</p>
             </li>
             <li class="fs-step">
               <h3 class="fs-step__title">Ship the work</h3>
@@ -396,7 +326,7 @@
               <div><dt>Platform fee, 10%</dt><dd data-out="fee">−$24</dd></div>
               <div class="fs-earn__sub"><dt><i class="fs-earn__dot fs-earn__dot--card"></i>Transaction processing ~<span data-out="cardPct">3.3%</span></dt><dd data-out="card">$7.96</dd></div>
               <div class="fs-earn__sub"><dt><i class="fs-earn__dot"></i>Grassroots ~<span data-out="grPct">6.7%</span></dt><dd data-out="gr">$16.04</dd></div>
-              <div><dt>Subscription, bid or payout fees</dt><dd class="fs-earn__free">None</dd></div>
+              <div><dt>Subscription or payout fees</dt><dd class="fs-earn__free">None</dd></div>
             </dl>
 
             <label class="fs-earn__try">
@@ -580,11 +510,11 @@
         <div class="fs-faq">
           <details>
             <summary>What kind of work is actually on here?</summary>
-            <p class="fs-faq__answer">You'll find short, scoped projects from local businesses, like logo refreshes, menu redesigns, Shopify cleanups, market research, social retainers, copy passes, and product photos. You can see them all in the marketplace once you're in, and none of it is weird or exploitative.</p>
+            <p class="fs-faq__answer">Local businesses search for students by what they need, like logo refreshes, menu redesigns, Shopify cleanups, market research, social posts, copy and product photos. They message you, you help them figure out the work, and you send offers. Some businesses also post projects you can send offers on, and none of it is weird or exploitative.</p>
           </details>
           <details>
             <summary>How much can I realistically earn?</summary>
-            <p class="fs-faq__answer">You set your own price on every bid, and you keep 90% of it. How many projects you take on each semester is up to you. Retainer clients can run all year, so the ceiling is yours.</p>
+            <p class="fs-faq__answer">You set your own price on every package and offer, and you keep 90% of it. How many projects you take on each semester is up to you. Retainer clients can run all year, so the ceiling is yours.</p>
           </details>
           <details>
             <summary>Who owns the work after?</summary>
@@ -592,7 +522,7 @@
           </details>
           <details>
             <summary>Does Grassroots take a cut?</summary>
-            <p class="fs-faq__answer">Yes, a flat 10% platform fee, taken from your payout. Transaction processing is included in that 10%, not taken on top. There's no subscription, per-bid fee or payout fee. The rest is yours.</p>
+            <p class="fs-faq__answer">Yes, a flat 10% platform fee, taken from your payout. Transaction processing is included in that 10%, not taken on top. There's no subscription, per-offer fee or payout fee. The rest is yours.</p>
           </details>
           <details>
             <summary>Can I quit anytime?</summary>
@@ -682,23 +612,36 @@
         onScroll();
       })();
 
-      // ── hero laptop: a student sends an offer ──
-      // Scales the marketplace screen to fit the laptop, then loops: the
-      // cursor opens the first listing, types an offer and a pitch, submits,
-      // and "offer accepted" then "+$ paid" notifications pop up.
+      // ── hero laptop: a student builds their profile ──
+      // Scales the screen to fit the laptop, then loops: the cursor types
+      // what the student does, picks strengths and adds packages while a
+      // preview card fills in, publishes, then the view zooms out from
+      // their card to a grid of students with other specialties.
       (function () {
         var root = document.querySelector('.fs-laptop');
         if (!root) return;
         var screen = root.querySelector('.fs-laptop__screen');
         var ui = root.querySelector('.fs-laptop__ui');
-        var card = ui.querySelector('.fs-mk__card');
-        var panel = ui.querySelector('.fs-mk__panel');
-        var amount = ui.querySelector('.fs-mk__amount');
-        var pitch = ui.querySelector('.fs-mk__pitch');
-        var submit = ui.querySelector('.fs-mk__submit');
+        var ed = ui.querySelector('.fs-ed');
+        var dir = ui.querySelector('.fs-dir');
+        var me = ui.querySelector('.fs-dir__card--me');
+        var headline = ui.querySelector('.fs-ed__headline');
+        var line = ui.querySelector('.fs-ed__card-line');
+        var picks = Array.prototype.slice.call(ui.querySelectorAll('.fs-ed__chips [data-pick]'));
+        var cardChips = ui.querySelector('.fs-ed__card-chips');
+        var names = ui.querySelectorAll('.fs-ed__pkg-name');
+        var prices = ui.querySelectorAll('.fs-ed__pkg-price');
+        var cardPkgs = ui.querySelectorAll('.fs-ed__card-pkg');
+        var publish = ui.querySelector('.fs-ed__publish');
         var cursor = ui.querySelector('.fs-mk__cursor');
+        var reach = ui.querySelector('.fs-reach');
+        var reachMsgs = ui.querySelectorAll('.fs-reach__msg');
+        var badge = ui.querySelector('.fs-mk__badge');
+        var accept = ui.querySelector('.fs-reach__accept');
         var toast = root.querySelector('.fs-laptop__toast');
         var toastText = root.querySelector('.fs-laptop__toast-text');
+        var LINE = 'I make Instagram and TikTok content that gets local cafes noticed.';
+        var PKGS = [['Profile refresh', '$90'], ['Monthly posts', '$320/mo']];
 
         function fit() { root.style.setProperty('--k', (screen.clientWidth / 900).toFixed(4)); }
         fit();
@@ -711,7 +654,34 @@
           toggle.setAttribute('aria-label', closed ? 'Open the laptop' : 'Close the laptop');
         });
 
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // zoom from the student's own card: its center is the zoom origin
+        function zoomOrigin() {
+          var x = me.offsetWidth / 2, y = me.offsetHeight / 2, n = me;
+          while (n && n !== dir) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+          dir.style.transformOrigin = x + 'px ' + y + 'px';
+          reach.style.left = (x + me.offsetWidth / 2 + 14) + 'px';
+          reach.style.top = (y - me.offsetHeight / 2) + 'px';
+        }
+        function showReach(n) {
+          for (var i = 0; i < reachMsgs.length; i++) reachMsgs[i].classList.toggle('is-on', i < n);
+          badge.textContent = n ? String(n) : '';
+          badge.classList.toggle('is-on', n > 0);
+        }
+        function fillAll() {
+          headline.textContent = LINE; line.textContent = LINE;
+          cardChips.innerHTML = '';
+          picks.forEach(function (c) { c.classList.add('is-on'); cardChips.insertAdjacentHTML('beforeend', '<span>' + c.textContent + '</span>'); });
+          PKGS.forEach(function (p, i) { names[i].textContent = p[0]; prices[i].textContent = p[1]; cardPkgs[i].classList.add('is-on'); });
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          fillAll();
+          ed.classList.add('is-out');
+          dir.classList.add('is-in', 'is-zoomed', 'is-static', 'is-reach');
+          zoomOrigin();
+          showReach(reachMsgs.length);
+          return;
+        }
 
         var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
         function moveTo(el, dx, dy) {
@@ -720,17 +690,24 @@
           while (n && n !== ui) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
           cursor.style.transform = 'translate(' + (x + dx) + 'px, ' + (y + dy) + 'px)';
         }
-        async function type(el, text, speed) {
+        async function click() {
+          cursor.classList.add('is-click');
+          await wait(180);
+          cursor.classList.remove('is-click');
+        }
+        // types into the form field and the preview card at the same time
+        async function type(el, text, speed, mirror) {
           el.textContent = '';
+          if (mirror) mirror.textContent = '';
           el.classList.add('is-typing');
           for (var i = 0; i < text.length; i++) {
             el.textContent += text[i];
+            if (mirror) mirror.textContent += text[i];
             await wait(speed);
           }
           el.classList.remove('is-typing');
         }
-        // each notification slides in, holds, then slides back out before
-        // the next one comes in
+        // each notification slides in, holds, then slides back out
         async function say(text, hold) {
           toastText.textContent = text;
           toast.classList.remove('is-off');
@@ -741,50 +718,95 @@
           await wait(450);
           toast.classList.remove('is-off');
         }
+        function reset() {
+          headline.textContent = ''; line.textContent = '';
+          picks.forEach(function (c) { c.classList.remove('is-on'); });
+          cardChips.innerHTML = '';
+          for (var i = 0; i < names.length; i++) { names[i].textContent = ''; prices[i].textContent = ''; cardPkgs[i].classList.remove('is-on'); }
+          publish.classList.remove('is-sent');
+          publish.textContent = 'Publish profile';
+          dir.classList.remove('is-reach');
+          showReach(0);
+          accept.classList.remove('is-done');
+          accept.textContent = 'Accept';
+        }
         async function loop() {
           for (;;) {
-            amount.textContent = '';
-            pitch.textContent = '';
-            submit.classList.remove('is-sent');
-            submit.textContent = 'Submit offer';
+            reset();
+            ed.classList.remove('is-out');
+            dir.classList.remove('is-in', 'is-zoomed', 'is-leaving');
+            cursor.classList.remove('is-hidden');
             cursor.style.transform = 'translate(760px, 440px)';
-            await wait(1400);
-            moveTo(card, 150, 70);
-            await wait(900);
-            card.classList.add('is-hover');
-            await wait(450);
-            cursor.classList.add('is-click');
-            await wait(180);
-            cursor.classList.remove('is-click');
-            panel.classList.add('is-open');
-            card.classList.remove('is-hover');
-            await wait(700);
-            moveTo(amount, 120, 14);
-            await wait(700);
-            await type(amount, '$240', 120);
-            moveTo(pitch, 140, 20);
-            await wait(500);
-            await type(pitch, 'I can have two menu drafts to you by Friday.', 38);
-            await wait(300);
-            moveTo(submit, 110, 16);
+            await wait(1000);
+            // what you do
+            moveTo(headline, 60, 14);
             await wait(800);
-            cursor.classList.add('is-click');
-            await wait(180);
-            cursor.classList.remove('is-click');
-            submit.classList.add('is-sent');
-            submit.textContent = 'Offer sent ✓';
-            await wait(1100);
-            panel.classList.remove('is-open');
-            cursor.style.transform = 'translate(760px, 440px)';
+            await click();
+            await type(headline, LINE, 32, line);
+            await wait(300);
+            // strengths
+            for (var c = 0; c < picks.length; c++) {
+              moveTo(picks[c], picks[c].offsetWidth / 2, 12);
+              await wait(560);
+              await click();
+              picks[c].classList.add('is-on');
+              cardChips.insertAdjacentHTML('beforeend', '<span>' + picks[c].textContent + '</span>');
+              await wait(120);
+            }
+            // packages
+            for (var p = 0; p < PKGS.length; p++) {
+              moveTo(names[p], 50, 14);
+              await wait(650);
+              await click();
+              await type(names[p], PKGS[p][0], 45);
+              moveTo(prices[p], 40, 14);
+              await wait(350);
+              await type(prices[p], PKGS[p][1], 80);
+              cardPkgs[p].classList.add('is-on');
+              await wait(250);
+            }
+            // publish
+            moveTo(publish, 120, 16);
+            await wait(800);
+            await click();
+            publish.classList.add('is-sent');
+            publish.textContent = 'Published ✓';
+            await say('Your profile is live', 1500);
+            // zoom out from your card to all the students
+            cursor.classList.add('is-hidden');
+            zoomOrigin();
+            ed.classList.add('is-out');
+            dir.classList.add('is-in');
+            await wait(80);
+            dir.classList.add('is-zoomed');
+            await wait(2300);
+            // businesses reach out
+            dir.classList.add('is-reach');
+            await wait(400);
+            for (var m = 1; m <= reachMsgs.length; m++) {
+              showReach(m);
+              await wait(850);
+            }
+            await wait(900);
+            await say('3 businesses messaged you', 1800);
+            // she accepts the coffee shop's offer for her package
+            cursor.style.transform = 'translate(760px, 470px)';
+            cursor.classList.remove('is-hidden');
+            await wait(300);
+            moveTo(accept, accept.offsetWidth / 2, 10);
+            await wait(1000);
+            await click();
+            accept.classList.add('is-done');
+            accept.textContent = 'Accepted ✓';
             await wait(500);
-            await say('Offer accepted · Side Street Coffee', 2200);
-            await wait(250);
-            await say('Payment released · $216 to you', 2400);
+            await say('Offer accepted · Side Street Coffee, $90', 2200);
+            await wait(900);
+            dir.classList.add('is-leaving');
             await wait(600);
           }
         }
-        // first run once the lid has opened and the listings have appeared
-        setTimeout(loop, 3200);
+        // first run once the lid has opened
+        setTimeout(loop, 3000);
       })();
 
       // ── how you get paid: payout breakdown ──
